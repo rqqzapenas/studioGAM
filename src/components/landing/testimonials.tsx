@@ -30,7 +30,7 @@ const testimonials = [
   {
     name: "Lucas Almeida",
     image: "https://i.postimg.cc/fbbpZtPC/image.png",
-    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-5')?.imageUrl || '',
+    avatar: "",
     imageHint: "testimonial message screenshot"
   }
 ];
