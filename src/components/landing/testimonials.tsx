@@ -27,7 +27,7 @@ const testimonials = [
 const Rating = () => (
   <div className="flex gap-1 mt-4">
     {[...Array(5)].map((_, i) => (
-      <Star key={i} className="w-5 h-5 text-blue-400" fill="currentColor" />
+      <Star key={i} className="w-5 h-5 text-purple-400" fill="currentColor" />
     ))}
   </div>
 );

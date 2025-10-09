@@ -6,40 +6,29 @@
   :root {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-
     --card: 240 10% 3.9%;
     --card-foreground: 0 0% 98%;
-
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-
     --primary: 262 84% 59%;
     --primary-foreground: 0 0% 98%;
-
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
-
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 0 0% 63.9%;
-
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
-
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 262 84% 59%;
-
     --radius: 0.5rem;
-
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -49,38 +38,28 @@
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
-
   .dark {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-
     --card: 240 10% 3.9%;
     --card-foreground: 0 0% 98%;
-
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-
     --primary: 262 84% 59%;
     --primary-foreground: 0 0% 98%;
-
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
-
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 0 0% 63.9%;
-
     --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
-
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 262 84% 59%;
   }
 }
-
 @layer base {
   * {
     @apply border-border;
@@ -89,13 +68,11 @@
     @apply bg-background text-foreground;
   }
 }
-
 @layer utilities {
   .animated-gradient {
     background-size: 300% 300%;
     animation: gradient-animation 20s ease infinite;
   }
-
   @keyframes gradient-animation {
     0% {
       background-position: 0% 50%;
@@ -107,20 +84,18 @@
       background-position: 0% 50%;
     }
   }
-
   .animated-glow {
     animation: glow-animation 2s ease-in-out infinite;
   }
-
   @keyframes glow-animation {
-    0%, 100% {
-      box-shadow: 0 0 5px theme('colors.blue.500'), 0 0 10px theme('colors.blue.500'), 0 0 20px theme('colors.purple.600');
+    0%,
+    100% {
+      box-shadow: 0 0 5px theme('colors.purple.500'), 0 0 10px theme('colors.purple.500'), 0 0 20px theme('colors.purple.600');
     }
     50% {
-      box-shadow: 0 0 10px theme('colors.blue.400'), 0 0 20px theme('colors.blue.400'), 0 0 30px theme('colors.purple.500');
+      box-shadow: 0 0 10px theme('colors.purple.400'), 0 0 20px theme('colors.purple.400'), 0 0 30px theme('colors.purple.500');
     }
   }
-
   #fluid-canvas {
     position: fixed;
     top: 0;

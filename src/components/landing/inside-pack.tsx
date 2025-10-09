@@ -38,7 +38,7 @@ export default function InsidePack() {
             ))}
         </div>
         <div className="text-center">
-            <Button size="lg" className="bg-transparent border-2 border-blue-500 text-blue-400 font-black text-xl hover:scale-105 hover:bg-blue-500 hover:text-black transform transition h-auto py-4 px-10 font-headline" onClick={() => setLightboxOpen(true)}>
+            <Button size="lg" className="bg-transparent border-2 border-purple-500 text-purple-400 font-black text-xl hover:scale-105 hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline" onClick={() => setLightboxOpen(true)}>
                 <PlayCircle className="mr-3" />
                 VER COMO FUNCIONA
             </Button>
@@ -51,7 +51,7 @@ export default function InsidePack() {
                 <button onClick={() => setLightboxOpen(false)} className="absolute -top-10 right-0 text-white hover:text-purple-400 transition-colors z-10">
                     <X size={32} />
                 </button>
-                <div className="aspect-video bg-black rounded-lg shadow-[0_0_30px_rgba(79,70,229,0.7)] border border-purple-700">
+                <div className="aspect-video bg-black rounded-lg shadow-[0_0_30px_rgba(168,85,247,0.7)] border border-purple-700">
                     <iframe 
                         width="100%" 
                         height="100%" 

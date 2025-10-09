@@ -15,15 +15,15 @@ export default function Bonuses() {
   return (
     <section className="py-20 px-4 bg-black/30">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-blue-500 text-black text-center py-4 rounded-t-2xl font-black text-3xl font-headline shadow-[0_0_20px_rgba(79,70,229,0.7)] uppercase tracking-widest">
+        <div className="bg-purple-600 text-white text-center py-4 rounded-t-2xl font-black text-3xl font-headline shadow-[0_0_20px_rgba(168,85,247,0.7)] uppercase tracking-widest">
           Bônus Exclusivos (hoje)
         </div>
-        <div className="bg-gradient-to-br from-purple-900/90 to-blue-900/70 p-8 md:p-12 rounded-b-2xl border-2 border-blue-500 backdrop-blur-md">
+        <div className="bg-gradient-to-br from-purple-900/90 to-purple-900/70 p-8 md:p-12 rounded-b-2xl border-2 border-purple-500 backdrop-blur-md">
           <div className="grid md:grid-cols-2 gap-8">
             {bonuses.map((bonus, index) => (
                 <div key={index} className="flex items-start gap-4 relative">
-                    <div className="flex-shrink-0 bg-black/50 rounded-full p-2 border border-blue-400 mt-1">
-                        <Gift className="w-6 h-6 text-blue-300" />
+                    <div className="flex-shrink-0 bg-black/50 rounded-full p-2 border border-purple-400 mt-1">
+                        <Gift className="w-6 h-6 text-purple-300" />
                     </div>
                     <div>
                         <p className="text-lg text-gray-200 leading-relaxed"><span className="font-bold text-white">BÔNUS #{index + 1}:</span> {bonus.text}</p>

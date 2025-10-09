@@ -9,15 +9,15 @@ export default function Hero() {
           Transforme seus vídeos de Grau em{' '}
           <span className="text-white relative inline-block">
             Virais
-            <span className="absolute -bottom-2 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></span>
+            <span className="absolute -bottom-2 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full"></span>
           </span>{' '}
           de{' '}
-          <span className="text-blue-400">12K+ views</span> em 24h
+          <span className="text-purple-400">12K+ views</span> em 24h
         </h1>
         <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           Templates prontos, áudios sincronizados, frases, figurinhas e até lista de páginas pra te repostar.
         </p>
-        <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+        <Button size="lg" className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
           VER COMO FUNCIONA
         </Button>
       </div>

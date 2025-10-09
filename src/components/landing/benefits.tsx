@@ -32,8 +32,8 @@ export default function Benefits() {
         </h2>
         <div className="grid md:grid-cols-2 gap-x-8 gap-y-6">
           {benefits.map((benefit, index) => (
-            <div key={index} className="flex items-center gap-4 bg-gray-900/50 border border-purple-800 rounded-xl p-6 transition-all hover:bg-purple-900/60 hover:scale-105 hover:border-blue-400 backdrop-blur-sm shadow-lg">
-              <benefit.icon className="w-10 h-10 text-blue-400 flex-shrink-0" />
+            <div key={index} className="flex items-center gap-4 bg-gray-900/50 border border-purple-800 rounded-xl p-6 transition-all hover:bg-purple-900/60 hover:scale-105 hover:border-purple-400 backdrop-blur-sm shadow-lg">
+              <benefit.icon className="w-10 h-10 text-purple-400 flex-shrink-0" />
               <p className="text-lg font-semibold text-gray-200 leading-relaxed">{benefit.text}</p>
             </div>
           ))}

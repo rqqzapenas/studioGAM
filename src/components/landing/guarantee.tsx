@@ -13,18 +13,18 @@ export default function Guarantee() {
         </p>
         <div className="flex flex-col md:flex-row items-center justify-center gap-8">
             <div className="relative w-48 h-48">
-                <Image src="https://i.imgur.com/gA325a8.png" alt="Selo de Garantia 30 dias" layout="fill" objectFit="contain" data-ai-hint="guarantee badge" className="filter drop-shadow-[0_0_10px_rgba(79,70,229,0.5)]" />
+                <Image src="https://i.imgur.com/gA325a8.png" alt="Selo de Garantia 30 dias" layout="fill" objectFit="contain" data-ai-hint="guarantee badge" className="filter drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
             </div>
             <div className="flex flex-col gap-4 text-left">
-                <div className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-blue-400 backdrop-blur-sm">
-                    <ShieldCheck className="w-8 h-8 text-blue-400" />
+                <div className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-purple-400 backdrop-blur-sm">
+                    <ShieldCheck className="w-8 h-8 text-purple-400" />
                     <div>
                         <h3 className="text-xl font-bold text-white">Garantia 100% Segura</h3>
                         <p className="text-gray-400">Seu dinheiro de volta se não gostar.</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-blue-400 backdrop-blur-sm">
-                    <Zap className="w-8 h-8 text-blue-400" />
+                <div className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-purple-400 backdrop-blur-sm">
+                    <Zap className="w-8 h-8 text-purple-400" />
                     <div>
                         <h3 className="text-xl font-bold text-white">Entrega Imediata</h3>
                         <p className="text-gray-400">Acesso liberado via e-mail na hora.</p>

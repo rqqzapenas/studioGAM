@@ -19,7 +19,7 @@ export default function Different() {
             <div className="grid md:grid-cols-2 gap-6">
                 {points.map((point, index) => (
                     <div key={index} className="flex items-start gap-3">
-                        <Check className="w-6 h-6 text-blue-400 flex-shrink-0 mt-1" />
+                        <Check className="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" />
                         <p className="text-lg text-gray-300">{point}</p>
                     </div>
                 ))}

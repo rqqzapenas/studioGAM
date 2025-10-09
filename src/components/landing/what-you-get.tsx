@@ -15,14 +15,14 @@ const items = [
 export default function WhatYouGet() {
   return (
     <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto p-8 md:p-12 rounded-2xl bg-gradient-to-br from-purple-900/80 via-blue-900/60 to-black/80 border-2 border-purple-700 shadow-2xl backdrop-blur-lg">
+        <div className="max-w-4xl mx-auto p-8 md:p-12 rounded-2xl bg-gradient-to-br from-purple-900/80 via-black/60 to-black/80 border-2 border-purple-700 shadow-2xl backdrop-blur-lg">
             <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline uppercase tracking-widest">
-            <span className="text-white">O que vem no pack</span> <span className="text-blue-400">(Pronto pra usar)</span>
+            <span className="text-white">O que vem no pack</span> <span className="text-purple-400">(Pronto pra usar)</span>
             </h2>
             <div className="space-y-4">
             {items.map((item, index) => (
                 <div key={index} className="flex items-center gap-4 bg-black/40 p-4 rounded-lg border border-purple-800/50">
-                <CheckCircle className="w-7 h-7 text-blue-400 flex-shrink-0" />
+                <CheckCircle className="w-7 h-7 text-purple-400 flex-shrink-0" />
                 <div>
                     <p className="text-xl font-bold text-white">{item.name}</p>
                     <p className="text-sm text-gray-400">{item.desc}</p>
