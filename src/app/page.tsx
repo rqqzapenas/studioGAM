@@ -12,8 +12,8 @@ import Problems from "@/components/landing/problems";
 import Promise from "@/components/landing/promise";
 import Testimonials from "@/components/landing/testimonials";
 import Giveaway from "@/components/landing/giveaway";
-import { ArrowDown } from "lucide-react";
 import WhatYouGet from "@/components/landing/what-you-get";
+import { ArrowDown } from "lucide-react";
 
 export default function Home() {
   return (
@@ -21,21 +21,30 @@ export default function Home() {
       <AlertBar />
       <Hero />
       <Problems />
+      <div className="text-center text-xl font-bold text-purple-400 mt-10">
+        Se você se identificou com isso, então se prepara porque…
+      </div>
       <Promise />
+      <div className="text-center text-xl font-bold text-purple-400 mt-10 animate-bounce flex flex-col items-center gap-2">
+        <span className="mb-2">👇 Olha por que isso aqui é tão diferente de tudo que já viu 👇</span>
+      </div>
       <Different />
       <InsidePack />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
         <span>Você não tá comprando só arquivos. Você tá entrando num movimento viral.</span>
         <ArrowDown className="w-6 h-6 animate-bounce" />
       </div>
+      <div className="text-center text-xl font-bold text-purple-400 mt-10">
+        Tá fazendo sentido, né? Agora olha o que exatamente você vai receber:
+      </div>
       <WhatYouGet />
       <div className="text-white text-center font-bold text-xl py-12">
-        Já seria bom demais com só isso, mas você ainda vai ganhar mais:
+        E se você pegar hoje, ainda leva tudo isso aqui de presente:
       </div>
       <Bonuses />
       <Giveaway />
       <div className="text-white text-center font-bold text-xl pt-16 pb-8">
-        E quem já entrou no Pack, tá falando isso aqui &gt;&gt;
+        Viu o que a galera tá falando? Agora só falta você decidir seu acesso:
       </div>
       <Testimonials />
       <Guarantee />

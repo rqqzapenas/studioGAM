@@ -1,26 +1,30 @@
-import { Check } from "lucide-react";
+import { Smartphone, Music, Scissors, Brain, Rocket, Hand } from "lucide-react";
 
 const points = [
-    "Templates com glitch, zoom e cortes secos que prendem o olho",
-    "Músicas testadas pra não derrubar vídeo",
-    "Figurinhas e frases que forçam o like",
-    "Scripts + hashtags que quebram o algoritmo",
-    "Lista de páginas certas pra marcar e ganhar repost",
-    "Tudo criado por quem vive o grau, não por quem assiste de fora",
+    { icon: Scissors, text: "+200 Templates com zoom, cortes e glitch que prendem o olho em 1 segundo" },
+    { icon: Music, text: "+120 Músicas testadas que não derrubam o vídeo nem perdem alcance" },
+    { icon: Smartphone, text: "+80 Frases e figurinhas que forçam comentário e like" },
+    { icon: Brain, text: "Scripts + Hashtags prontos que quebram o algoritmo e aumentam entrega" },
+    { icon: Rocket, text: "Lista de páginas certas pra repost com chance real de viral" },
+    { icon: Hand, text: "Totalmente plug & play: edite direto do celular, com CapCut grátis" },
 ];
 
 export default function Different() {
   return (
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
-                <span className="text-gray-100">POR QUE ESSE PACK</span> <span className="text-purple-400">É DIFERENTE?</span>
+            <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug">
+                Por que o Pack Viral 244 é diferente<br />
+                <span className="text-purple-400">(e qualquer um consegue usar)</span>
             </h2>
-            <div className="grid md:grid-cols-2 gap-6">
+            <p className="text-center text-lg mt-4 text-white/70 max-w-2xl mx-auto">
+                Tudo já vem pronto. Você só cola, posta e viraliza. Mesmo se só tiver o CapCut gratuito no celular.
+            </p>
+            <div className="grid md:grid-cols-2 gap-6 mt-12">
                 {points.map((point, index) => (
-                    <div key={index} className="flex items-start gap-3">
-                        <Check className="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" />
-                        <p className="text-lg text-gray-300">{point}</p>
+                    <div key={index} className="flex items-start gap-4">
+                        <point.icon className="w-7 h-7 text-purple-400 flex-shrink-0 mt-1" />
+                        <p className="text-lg text-gray-300">{point.text}</p>
                     </div>
                 ))}
             </div>

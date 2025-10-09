@@ -1,21 +1,22 @@
-import { Button } from "../ui/button";
+import { ArrowDown } from "lucide-react";
 
 export default function Promise() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-black text-white mb-6 font-headline leading-snug">
-          Com o <span className="text-purple-400">Pack Viral PRO</span>, você só precisa <span className="text-purple-400">colar e postar.</span>
+        <h2 className="text-center text-3xl md:text-4xl font-black text-white leading-tight">
+          Com o Pack Viral 244, você só entra no app<br />e já posta pronto.
         </h2>
-        <p className="text-2xl text-gray-300 mb-4 leading-relaxed">
-          Edição de impacto pronta em menos de 3 minutos.
+        <p className="text-center text-white/70 text-lg mt-2">
+          Edição feita em menos de 3 minutos, mesmo se nunca editou na vida.
         </p>
-        <p className="text-lg text-purple-300 font-bold mb-8">
-          Já testado e aprovado em mais de 2.500 vídeos virais.
+        <p className="text-center text-sm text-purple-400 mt-3 font-semibold">
+          Já são +2.500 vídeos virais criados com o Pack 244.
         </p>
-        <Button size="lg" variant="outline" className="border-purple-400 text-purple-300 font-black text-xl hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline hover:bg-opacity-80">
-          Descubra o que vem no pack
-        </Button>
+        <div className="text-center text-purple-400 text-xl font-bold mt-10 mb-4 animate-bounce flex flex-col items-center">
+          <span>👇 E o motivo de tudo isso funcionar tão fácil tá logo aqui 👇</span>
+          <ArrowDown className="w-6 h-6 mt-2"/>
+        </div>
       </div>
     </section>
   );
