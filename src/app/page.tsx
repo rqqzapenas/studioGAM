@@ -20,19 +20,11 @@ export default function Home() {
       <AlertBar />
       <Hero />
       <Problems />
-      <div className="text-center text-xl font-bold text-purple-400 mt-10 flex flex-col items-center gap-2">
-        <span>Se você se identificou com isso, então se prepara porque…</span>
-        <ArrowDown className="w-6 h-6 text-purple-500" />
-      </div>
       <Different />
       <InsidePack />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
         <span>Você não tá comprando só arquivos. Você tá entrando num <span className="text-purple-400">movimento viral</span>.</span>
         <ArrowDown className="w-6 h-6 animate-bounce" />
-      </div>
-      <div className="text-center text-xl font-bold text-purple-400 mt-10 flex flex-col items-center gap-2">
-        <span>Tá fazendo sentido, né? Agora olha o que <span className="text-purple-400">exatamente</span> você vai receber:</span>
-        <ArrowDown className="w-6 h-6 text-purple-500" />
       </div>
       <WhatYouGet />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">

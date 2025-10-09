@@ -1,4 +1,4 @@
-import { Smartphone, Music, Scissors, Brain, Rocket, Hand } from "lucide-react";
+import { Smartphone, Music, Scissors, Brain, Rocket, Hand, ArrowDown } from "lucide-react";
 
 const points = [
     { icon: Scissors, text: "+200 Templates com zoom, cortes e glitch que prendem o olho em 1 segundo" },
@@ -13,6 +13,10 @@ export default function Different() {
   return (
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
+            <div className="text-center text-xl font-bold text-white mt-10 flex flex-col items-center gap-2 mb-8">
+              <span>Se você se identificou com isso, então se prepara <span className="text-purple-400">porque</span>…</span>
+              <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
+            </div>
             <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-headline uppercase">
                 COM O <span className="text-purple-400">PACK VIRAL 244</span>, VOCÊ SÓ ENTRA NO APP<br />
                 E JÁ POSTA PRONTO.
