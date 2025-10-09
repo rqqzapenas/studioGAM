@@ -64,202 +64,7 @@ const FluidBackground = () => {
                 sunraysTemp: createFBO(gl.RED, config.SUNRAYS_RESOLUTION, config.SUNRAYS_RESOLUTION, ext.formatR.internalFormat, ext.formatR.format, ext.halfFloatTexType, gl.NEAREST),
             }
 
-            const programs = {
-                clear: new GLProgram(gl.VERTEX_SHADER, clearShader),
-                // ... (all other GLProgram instances)
-                color: new GLProgram(gl.VERTEX_SHADER, colorShader),
-                checkerboard: new GLProgram(gl.VERTEX_SHADER, checkerboardShader),
-                bloomPrefilter: new GLProgram(gl.VERTEX_SHADER, bloomPrefilterShader),
-                bloomBlur: new GLProgram(gl.VERTEX_SHADER, bloomBlurShader),
-                bloomFinal: new GLProgram(gl.VERTEX_SHADER, bloomFinalShader),
-                sunraysMask: new GLProgram(gl.VERTEX_SHADER, sunraysMaskShader),
-                sunrays: new GLProgram(gl.VERTEX_SHADER, sunraysShader),
-                splat: new GLProgram(gl.VERTEX_SHADER, splatShader),
-                advection: new GLProgram(gl.VERTEX_SHADER, advectionShader),
-                divergence: new GLProgram(gl.VERTEX_SHADER, divergenceShader),
-                curl: new GLProgram(gl.VERTEX_SHADER, curlShader),
-                vorticity: new GLProgram(gl.VERTEX_SHADER, vorticityShader),
-                pressure: new GLProgram(gl.VERTEX_SHADER, pressureShader),
-                gradientSubtract: new GLProgram(gl.VERTEX_SHADER, gradientSubtractShader),
-                display: new GLProgram(gl.VERTEX_SHADER, displayShader),
-                displayBloom: new GLProgram(gl.VERTEX_SHADER, displayBloomShader),
-                displaySunrays: new GLProgram(gl.VERTEX_SHADER, displaySunraysShader),
-                displayShading: new GLProgram(gl.VERTEX_SHADER, displayShadingShader),
-            };
-
-            const baseVertexShader = compileShader(gl.VERTEX_SHADER, baseVertexShaderSource);
-
-            function getWebGLContext(canvas: HTMLCanvasElement) {
-                const params = { alpha: true,
-                    depth: false,
-                    stencil: false,
-                    antialias: false,
-                    preserveDrawingBuffer: false };
-                let gl = canvas.getContext('webgl2', params) as WebGL2RenderingContext;
-                const isWebGL2 = !!gl;
-                if (!isWebGL2)
-                    gl = canvas.getContext('webgl', params) as WebGLRenderingContext;
-                
-                if (!gl) return { gl: null, ext: null };
-
-                let halfFloat;
-                let supportLinearFiltering;
-                if (isWebGL2) {
-                    gl.getExtension('EXT_color_buffer_float');
-                    supportLinearFiltering = gl.getExtension('OES_texture_float_linear');
-                } else {
-                    halfFloat = gl.getExtension('OES_texture_half_float');
-                    supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
-                }
-                gl.clearColor(0.0, 0.0, 0.0, 1.0);
-                
-                const halfFloatTexType = isWebGL2 ? gl.HALF_FLOAT : halfFloat.HALF_FLOAT_OES;
-                const formatR = getSupportedFormat(gl, gl.RED, gl.RGBA, gl.UNSIGNED_BYTE);
-                const formatRG = getSupportedFormat(gl, gl.RG, gl.RGBA, gl.UNSIGNED_BYTE);
-                const formatRGBA = getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
-
-                return { gl, ext: {
-                    formatR,
-                    formatRG,
-                    formatRGBA,
-                    halfFloatTexType,
-                    supportLinearFiltering,
-                }};
-            }
-            
-            function getSupportedFormat(gl: WebGLRenderingContext, internalFormat: number, format: number, type: number)
-            {
-                if (!supportRenderTextureFormat(gl, internalFormat, format, type))
-                {
-                    switch (internalFormat)
-                    {
-                        case gl.RED:
-                            return getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
-                        case gl.RG:
-                            return getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
-                        default:
-                            return null;
-                    }
-                }
-            
-                return {
-                    internalFormat,
-                    format
-                }
-            }
-
-            function supportRenderTextureFormat (gl: WebGLRenderingContext, internalFormat: number, format: number, type: number) {
-                let texture = gl.createTexture();
-                gl.bindTexture(gl.TEXTURE_2D, texture);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
-            
-                let fbo = gl.createFramebuffer();
-                gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
-            
-                const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
-                return status == gl.FRAMEBUFFER_COMPLETE;
-            }
-
-
-            function createFBO (internalFormat: any, w: number, h: number, format: any, type: any, param: any, attachments?: any) {
-                gl.activeTexture(gl.TEXTURE0);
-                let texture = gl.createTexture();
-                gl.bindTexture(gl.TEXTURE_2D, texture);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, param);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-                gl.texImage2D(gl.TEXTURE_2D, 0, format, w, h, 0, internalFormat, type, null);
-                let fbo = gl.createFramebuffer();
-                gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
-                gl.viewport(0, 0, w, h);
-                gl.clear(gl.COLOR_BUFFER_BIT);
-
-                let texelSizeX = 1.0 / w;
-                let texelSizeY = 1.0 / h;
-
-                return {
-                    texture,
-                    fbo,
-                    width: w,
-                    height: h,
-                    texelSizeX,
-                    texelSizeY,
-                    attach (id: number) {
-                        gl.activeTexture(gl.TEXTURE0 + id);
-                        gl.bindTexture(gl.TEXTURE_2D, texture);
-                        return id;
-                    }
-                };
-            }
-
-            function GLProgram(vertexShader: any, fragmentShader: any) {
-                const program = gl.createProgram()!;
-                gl.attachShader(program, vertexShader);
-                gl.attachShader(program, fragmentShader);
-                gl.linkProgram(program);
-            
-                if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-                    throw gl.getProgramInfoLog(program);
-            
-                const uniform = (name: string) => gl.getUniformLocation(program, name);
-            
-                return {
-                    program,
-                    uniforms: {
-                        u_texelSize: uniform('u_texelSize'),
-                        u_velocity: uniform('u_velocity'),
-                        u_dye: uniform('u_dye'),
-                        u_pressure: uniform('u_pressure'),
-                        u_curl: uniform('u_curl'),
-                        u_divergence: uniform('u_divergence'),
-                        u_color: uniform('u_color'),
-                        u_point: uniform('u_point'),
-                        u_radius: uniform('u_radius'),
-                        u_dt: uniform('u_dt'),
-                        u_dissipation: uniform('u_dissipation'),
-                        u_aspectRatio: uniform('u_aspectRatio'),
-                        u_shading: uniform('u_shading'),
-                        u_bloom: uniform('u_bloom'),
-                        u_sunrays: uniform('u_sunrays'),
-                        u_sunraysMask: uniform('u_sunraysMask'),
-                    },
-                    bind() {
-                        gl.useProgram(program);
-                    }
-                }
-            }
-            
-            function compileShader(type: any, source: any) {
-                const shader = gl.createShader(type)!;
-                gl.shaderSource(shader, source);
-                gl.compileShader(shader);
-                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-                    throw gl.getShaderInfoLog(shader);
-                }
-                return shader;
-            }
-
-            function pointerPrototype () {
-                this.id = -1;
-                this.texcoordX = 0;
-                this.texcoordY = 0;
-                this.prevTexcoordX = 0;
-                this.prevTexcoordY = 0;
-                this.deltaX = 0;
-                this.deltaY = 0;
-                this.down = false;
-                this.moved = false;
-                this.color = [30, 0, 300];
-            }
-           
-            const baseVertexShaderSource = `
+            const baseVertexShader = compileShader(gl.VERTEX_SHADER, `
                 precision highp float;
                 attribute vec2 a_position;
                 varying vec2 v_tex_coord;
@@ -267,7 +72,7 @@ const FluidBackground = () => {
                     v_tex_coord = a_position * 0.5 + 0.5;
                     gl_Position = vec4(a_position, 0.0, 1.0);
                 }
-            `;
+            `);
             const clearShader = compileShader(gl.FRAGMENT_SHADER, `
                 precision mediump float;
                 precision mediump sampler2D;
@@ -581,6 +386,200 @@ const FluidBackground = () => {
                     gl_FragColor = vec4(ray * u_weight);
                 }
             `);
+
+            const programs = {
+                clear: new GLProgram(baseVertexShader, clearShader),
+                color: new GLProgram(baseVertexShader, colorShader),
+                checkerboard: new GLProgram(baseVertexShader, checkerboardShader),
+                bloomPrefilter: new GLProgram(baseVertexShader, bloomPrefilterShader),
+                bloomBlur: new GLProgram(baseVertexShader, bloomBlurShader),
+                bloomFinal: new GLProgram(baseVertexShader, bloomFinalShader),
+                sunraysMask: new GLProgram(baseVertexShader, sunraysMaskShader),
+                sunrays: new GLProgram(baseVertexShader, sunraysShader),
+                splat: new GLProgram(baseVertexShader, splatShader),
+                advection: new GLProgram(baseVertexShader, advectionShader),
+                divergence: new GLProgram(baseVertexShader, divergenceShader),
+                curl: new GLProgram(baseVertexShader, curlShader),
+                vorticity: new GLProgram(baseVertexShader, vorticityShader),
+                pressure: new GLProgram(baseVertexShader, pressureShader),
+                gradientSubtract: new GLProgram(baseVertexShader, gradientSubtractShader),
+                display: new GLProgram(baseVertexShader, displayShader),
+                displayBloom: new GLProgram(baseVertexShader, displayBloomShader),
+                displaySunrays: new GLProgram(baseVertexShader, displaySunraysShader),
+                displayShading: new GLProgram(baseVertexShader, displayShadingShader),
+            };
+
+
+            function getWebGLContext(canvas: HTMLCanvasElement) {
+                const params = { alpha: true,
+                    depth: false,
+                    stencil: false,
+                    antialias: false,
+                    preserveDrawingBuffer: false };
+                let gl = canvas.getContext('webgl2', params) as WebGL2RenderingContext;
+                const isWebGL2 = !!gl;
+                if (!isWebGL2)
+                    gl = canvas.getContext('webgl', params) as WebGLRenderingContext;
+                
+                if (!gl) return { gl: null, ext: null };
+
+                let halfFloat;
+                let supportLinearFiltering;
+                if (isWebGL2) {
+                    gl.getExtension('EXT_color_buffer_float');
+                    supportLinearFiltering = gl.getExtension('OES_texture_float_linear');
+                } else {
+                    halfFloat = gl.getExtension('OES_texture_half_float');
+                    supportLinearFiltering = gl.getExtension('OES_texture_half_float_linear');
+                }
+                gl.clearColor(0.0, 0.0, 0.0, 1.0);
+                
+                const halfFloatTexType = isWebGL2 ? gl.HALF_FLOAT : halfFloat.HALF_FLOAT_OES;
+                const formatR = getSupportedFormat(gl, gl.RED, gl.RGBA, gl.UNSIGNED_BYTE);
+                const formatRG = getSupportedFormat(gl, gl.RG, gl.RGBA, gl.UNSIGNED_BYTE);
+                const formatRGBA = getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
+
+                return { gl, ext: {
+                    formatR,
+                    formatRG,
+                    formatRGBA,
+                    halfFloatTexType,
+                    supportLinearFiltering,
+                }};
+            }
+            
+            function getSupportedFormat(gl: WebGLRenderingContext, internalFormat: number, format: number, type: number)
+            {
+                if (!supportRenderTextureFormat(gl, internalFormat, format, type))
+                {
+                    switch (internalFormat)
+                    {
+                        case gl.RED:
+                            return getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
+                        case gl.RG:
+                            return getSupportedFormat(gl, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE);
+                        default:
+                            return null;
+                    }
+                }
+            
+                return {
+                    internalFormat,
+                    format
+                }
+            }
+
+            function supportRenderTextureFormat (gl: WebGLRenderingContext, internalFormat: number, format: number, type: number) {
+                let texture = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, texture);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texImage2D(gl.TEXTURE_2D, 0, internalFormat, 4, 4, 0, format, type, null);
+            
+                let fbo = gl.createFramebuffer();
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+            
+                const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+                return status == gl.FRAMEBUFFER_COMPLETE;
+            }
+
+
+            function createFBO (internalFormat: any, w: number, h: number, format: any, type: any, param: any, attachments?: any) {
+                gl.activeTexture(gl.TEXTURE0);
+                let texture = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, texture);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, param);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, param);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texImage2D(gl.TEXTURE_2D, 0, format, w, h, 0, internalFormat, type, null);
+                let fbo = gl.createFramebuffer();
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+                gl.viewport(0, 0, w, h);
+                gl.clear(gl.COLOR_BUFFER_BIT);
+
+                let texelSizeX = 1.0 / w;
+                let texelSizeY = 1.0 / h;
+
+                return {
+                    texture,
+                    fbo,
+                    width: w,
+                    height: h,
+                    texelSizeX,
+                    texelSizeY,
+                    attach (id: number) {
+                        gl.activeTexture(gl.TEXTURE0 + id);
+                        gl.bindTexture(gl.TEXTURE_2D, texture);
+                        return id;
+                    }
+                };
+            }
+
+            function GLProgram(vertexShader: any, fragmentShader: any) {
+                const program = gl.createProgram()!;
+                gl.attachShader(program, vertexShader);
+                gl.attachShader(program, fragmentShader);
+                gl.linkProgram(program);
+            
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+                    throw gl.getProgramInfoLog(program);
+            
+                const uniform = (name: string) => gl.getUniformLocation(program, name);
+            
+                return {
+                    program,
+                    uniforms: {
+                        u_texelSize: uniform('u_texelSize'),
+                        u_velocity: uniform('u_velocity'),
+                        u_dye: uniform('u_dye'),
+                        u_pressure: uniform('u_pressure'),
+                        u_curl: uniform('u_curl'),
+                        u_divergence: uniform('u_divergence'),
+                        u_color: uniform('u_color'),
+                        u_point: uniform('u_point'),
+                        u_radius: uniform('u_radius'),
+                        u_dt: uniform('u_dt'),
+                        u_dissipation: uniform('u_dissipation'),
+                        u_aspectRatio: uniform('u_aspectRatio'),
+                        u_shading: uniform('u_shading'),
+                        u_bloom: uniform('u_bloom'),
+                        u_sunrays: uniform('u_sunrays'),
+                        u_sunraysMask: uniform('u_sunraysMask'),
+                    },
+                    bind() {
+                        gl.useProgram(program);
+                    }
+                }
+            }
+            
+            function compileShader(type: any, source: any) {
+                const shader = gl.createShader(type)!;
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    throw gl.getShaderInfoLog(shader);
+                }
+                return shader;
+            }
+
+            function pointerPrototype () {
+                this.id = -1;
+                this.texcoordX = 0;
+                this.texcoordY = 0;
+                this.prevTexcoordX = 0;
+                this.prevTexcoordY = 0;
+                this.deltaX = 0;
+                this.deltaY = 0;
+                this.down = false;
+                this.moved = false;
+                this.color = [30, 0, 300];
+            }
+           
             let lastUpdateTime = Date.now();
             multipleSplats(parseInt((Math.random() * 20).toString()) + 5);
 
