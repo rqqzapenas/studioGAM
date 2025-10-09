@@ -33,6 +33,10 @@ export default function Home() {
         <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
       </div>
       <Bonuses />
+      <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
+        <span>E além de tudo isso, só hoje você concorre a um <span className="text-purple-400">prêmio exclusivo</span>:</span>
+        <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
+      </div>
       <Giveaway />
       <Testimonials />
       <Guarantee />
