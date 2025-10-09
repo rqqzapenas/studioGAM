@@ -28,7 +28,7 @@ const testimonials = [
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@sortudo.do.grau",
+    name: "Lucas Almeida",
     image: "https://i.postimg.cc/fbbpZtPC/image.png",
     avatar: PlaceHolderImages.find(img => img.id === 'testimonial-5')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
@@ -72,7 +72,9 @@ const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] 
           <span>Usuário Verificado</span>
         </div>
       </div>
-      <Rating />
+      <div className="flex-shrink-0">
+        <Rating />
+      </div>
     </div>
   </div>
 );
