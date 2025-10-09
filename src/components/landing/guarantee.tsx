@@ -1,5 +1,6 @@
 import { ShieldCheck, Calendar, Zap } from "lucide-react";
 import Image from "next/image";
+import { Button } from "../ui/button";
 
 export default function Guarantee() {
   return (
@@ -31,6 +32,11 @@ export default function Guarantee() {
                     </div>
                 </div>
             </div>
+        </div>
+        <div className="mt-12">
+            <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
+                QUERO ACESSO IMEDIATO COM GARANTIA
+            </Button>
         </div>
       </div>
     </section>

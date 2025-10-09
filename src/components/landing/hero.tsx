@@ -1,4 +1,5 @@
 import { Button } from "../ui/button";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -24,8 +25,8 @@ export default function Hero() {
         <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           Templates prontos, áudios sincronizados, frases, figurinhas e até lista de páginas pra te repostar.
         </p>
-        <Button size="lg" className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
-          VER COMO FUNCIONA
+        <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+          <Link href="#giveaway">QUERO LIBERAR MEU PACK AGORA</Link>
         </Button>
       </div>
     </section>

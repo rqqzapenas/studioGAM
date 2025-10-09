@@ -13,6 +13,7 @@ import Testimonials from "@/components/landing/testimonials";
 import Giveaway from "@/components/landing/giveaway";
 import WhatYouGet from "@/components/landing/what-you-get";
 import { ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -34,13 +35,20 @@ export default function Home() {
       <Bonuses />
       <Giveaway />
       <Testimonials />
+      <Guarantee />
       <div className="text-white text-center font-bold text-2xl pt-16 pb-8 max-w-2xl mx-auto flex flex-col items-center gap-2">
         <span>Agora que você viu tudo que vai receber, só falta <span className="text-purple-400">uma coisa</span>:</span>
         <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
       </div>
-      <Guarantee />
       <FinalOffer />
       <Faq />
+      <div className="py-16 px-4 text-center">
+        <h3 className="text-3xl font-black text-white mb-4 font-headline uppercase">Acesso <span className="text-purple-400">Imediato</span> por Apenas 27,90</h3>
+        <p className="text-purple-200 mb-8">Libere seu pack e todos os bônus agora mesmo.</p>
+        <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
+            QUERO LIBERAR MEU PACK AGORA
+        </Button>
+      </div>
       <Footer />
       <CtaMobile />
     </div>
