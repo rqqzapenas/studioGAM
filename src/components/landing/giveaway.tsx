@@ -1,19 +1,22 @@
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { Gift } from "lucide-react";
+import { Gift, Flame } from "lucide-react";
 
 export default function Giveaway() {
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-purple-900/80 to-black">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-black text-white mb-6 font-headline uppercase tracking-widest" style={{ textShadow: '0 0 10px rgba(255, 255, 255, 0.3)' }}>
-          Sorteio Exclusivo
+    <section className="py-20 px-4">
+      <div className="max-w-4xl mx-auto text-center p-8 rounded-2xl bg-gradient-to-br from-purple-900 via-purple-800 to-black border-2 border-purple-500 shadow-[0_0_40px_rgba(168,85,247,0.6)]">
+        <div className="flex justify-center items-center gap-2 mb-4">
+          <Gift className="w-8 h-8 text-yellow-300" />
+          <p className="text-xl font-bold text-yellow-300 uppercase tracking-widest">Sorteio Exclusivo</p>
+        </div>
+        <h2 className="text-4xl md:text-5xl font-black text-white mb-4 font-headline uppercase" style={{ textShadow: '0 0 10px rgba(255, 255, 255, 0.3)' }}>
+          Ganhe um Capacete Norisk Zerado
         </h2>
-        <p className="text-2xl text-purple-300 font-bold mb-8">
-          Ganhe um Capacete Norisk Zero Bala!
+        <p className="text-lg text-purple-200 mb-6 max-w-2xl mx-auto">
+          Ao adquirir o Pack Viral PRO, você automaticamente entra no sorteio de um capacete original Norisk.
         </p>
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="relative aspect-square max-w-sm mx-auto w-full">
+        <div className="relative aspect-video max-w-md mx-auto w-full mb-6">
             <Image 
               src="https://i.imgur.com/gK2sYyB.png" 
               alt="Capacete Norisk para sorteio" 
@@ -22,20 +25,14 @@ export default function Giveaway() {
               data-ai-hint="motorcycle helmet"
               className="drop-shadow-[0_10px_25px_rgba(168,85,247,0.4)]"
             />
-          </div>
-          <div className="text-left md:text-left">
-            <p className="text-lg text-gray-200 mb-6 leading-relaxed">
-              Todos que adquirirem o Pack PRO até o final desta oferta estarão automaticamente participando do sorteio de um capacete Norisk novinho.
-            </p>
-            <p className="text-gray-400 text-sm mb-8">
-              O sorteio será realizado ao vivo em nosso Instagram assim que as vagas se esgotarem. Não perca essa chance dupla!
-            </p>
-            <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
-              <Gift className="mr-3" />
-              Garantir acesso + Sorteio
-            </Button>
-          </div>
         </div>
+        <div className="inline-block bg-black/50 text-yellow-300 px-4 py-2 rounded-full font-semibold mb-8 border border-yellow-400/50">
+            <Flame className="w-5 h-5 inline-block mr-2 animate-pulse" />
+            <span>Restam apenas 47 vagas para participar</span>
+        </div>
+        <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
+          Quero participar do sorteio + liberar meu pack
+        </Button>
       </div>
     </section>
   );
