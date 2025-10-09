@@ -45,10 +45,9 @@ export default function InsidePack() {
                 <Scroller images={images} />
                 
                 <div className="text-center mt-12">
-                    <Button size="lg" asChild className="bg-transparent border-2 border-purple-500 text-purple-400 font-black text-xl hover:scale-105 hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline">
+                    <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
                         <Link href="#giveaway">
-                            <Gift className="mr-3" />
-                            VER PRÊMIO DO SORTEIO
+                            QUERO MEU PACK + ENTRAR NO SORTEIO
                         </Link>
                     </Button>
                 </div>
