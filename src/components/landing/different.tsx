@@ -13,9 +13,9 @@ export default function Different() {
   return (
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-            <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug">
-                Por que o Pack Viral 244 é diferente<br />
-                <span className="text-purple-400">(e qualquer um consegue usar)</span>
+            <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-body">
+                Por que o Pack Viral 244 é <span className="text-purple-400">diferente</span><br />
+                (e qualquer um consegue usar)
             </h2>
             <p className="text-center text-lg mt-4 text-white/70 max-w-2xl mx-auto">
                 Tudo já vem pronto. Você só cola, posta e viraliza. Mesmo se só tiver o CapCut gratuito no celular.

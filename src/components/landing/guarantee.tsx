@@ -5,8 +5,8 @@ export default function Guarantee() {
   return (
     <section className="py-16 px-4 bg-black/50">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-black mb-4 font-headline text-gray-100">
-          GARANTIA TOTAL DE 30 DIAS
+        <h2 className="text-4xl md:text-5xl font-black mb-4 font-body text-gray-100">
+          GARANTIA TOTAL DE <span className="text-purple-400">30 DIAS</span>
         </h2>
         <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
           Se não curtir o material, devolvemos seu dinheiro sem perguntas e sem burocracia. O risco é todo nosso.

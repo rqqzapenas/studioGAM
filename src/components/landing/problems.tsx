@@ -12,8 +12,8 @@ export default function Problems() {
   return (
     <section className="py-20 px-4 bg-gradient-to-b from-gray-900/10 to-gray-950/50 section-transition-bottom">
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-black mb-10 font-headline uppercase tracking-wider text-gray-100">
-          Você tá cansado disso aqui?
+        <h2 className="text-4xl md:text-5xl font-black mb-10 font-body uppercase tracking-wider text-gray-100">
+          Você tá <span className="text-purple-400">cansado</span> disso aqui?
         </h2>
         <div className="space-y-4 text-left my-8">
           {problemsList.map((problem, index) => (

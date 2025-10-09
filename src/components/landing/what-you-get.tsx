@@ -16,7 +16,7 @@ export default function WhatYouGet() {
   return (
     <section className="py-20 px-4 bg-white section-transition-bottom">
         <div className="max-w-5xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline uppercase tracking-widest text-gray-900">
+            <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-body uppercase tracking-widest text-gray-900">
                 <span className="text-gray-900">O que você leva</span> <span className="text-purple-600">(Na prática)</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">

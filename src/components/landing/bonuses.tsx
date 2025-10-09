@@ -15,7 +15,7 @@ export default function Bonuses() {
   return (
     <section className="py-20 px-4 bg-gray-900/50 section-transition-bottom">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-purple-600 text-white text-center py-4 rounded-t-2xl font-black text-3xl font-headline shadow-[0_0_20px_rgba(168,85,247,0.7)] uppercase tracking-widest">
+        <div className="bg-purple-600 text-white text-center py-4 rounded-t-2xl font-black text-3xl font-body shadow-[0_0_20px_rgba(168,85,247,0.7)] uppercase tracking-widest">
           Bônus Exclusivos (hoje)
         </div>
         <div className="bg-gradient-to-br from-purple-900/90 via-purple-800/80 to-black/90 p-8 md:p-12 rounded-b-2xl border-2 border-purple-500 backdrop-blur-md">

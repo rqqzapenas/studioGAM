@@ -37,8 +37,8 @@ import { HelpCircle } from "lucide-react";
     return (
       <section className="py-20 px-4 bg-gray-100">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-black text-center mb-12 text-gray-900 font-headline uppercase tracking-wider">
-            Perguntas Frequentes
+          <h2 className="text-4xl md:text-5xl font-black text-center mb-12 text-gray-900 font-body uppercase tracking-wider">
+            Perguntas <span className="text-purple-600">Frequentes</span>
           </h2>
           <Accordion type="single" collapsible className="w-full space-y-4">
               {faqs.map((faq, index) => (

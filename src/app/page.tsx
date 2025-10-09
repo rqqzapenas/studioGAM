@@ -31,26 +31,23 @@ export default function Home() {
       <Different />
       <InsidePack />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
-        <span>Você não tá comprando só arquivos. Você tá entrando num movimento viral.</span>
+        <span>Você não tá comprando só arquivos. Você tá entrando num <span className="text-purple-400">movimento viral</span>.</span>
         <ArrowDown className="w-6 h-6 animate-bounce" />
       </div>
       <div className="text-center text-xl font-bold text-purple-400 mt-10">
-        Tá fazendo sentido, né? Agora olha o que exatamente você vai receber:
+        Tá fazendo sentido, né? Agora olha o que <span className="text-purple-400">exatamente</span> você vai receber:
       </div>
       <WhatYouGet />
       <div className="text-white text-center font-bold text-xl py-12">
-        E se você pegar hoje, ainda leva tudo isso aqui de presente:
+        E se você pegar hoje, ainda leva tudo isso aqui de <span className="text-purple-400">presente</span>:
       </div>
       <Bonuses />
       <Giveaway />
-      <div className="text-white text-center font-bold text-xl pt-16 pb-8">
-        Viu o que a galera tá falando? Agora só falta você decidir seu acesso:
-      </div>
       <Testimonials />
-      <Guarantee />
       <div className="text-white text-center font-bold text-2xl pt-16 pb-8 max-w-2xl mx-auto">
-        Agora que você viu tudo que vai receber, só falta uma coisa:
+        Agora que você viu tudo que vai receber, só falta <span className="text-purple-400">uma coisa</span>:
       </div>
+      <Guarantee />
       <FinalOffer />
       <Faq />
       <Footer />

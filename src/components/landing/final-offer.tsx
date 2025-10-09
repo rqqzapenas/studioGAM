@@ -6,7 +6,7 @@ export default function FinalOffer() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-5xl md:text-6xl font-black text-white mb-4 font-headline uppercase tracking-widest">Oferta Final</h2>
+        <h2 className="text-5xl md:text-6xl font-black text-white mb-4 font-body uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
         <p className="text-purple-400 font-bold text-lg mb-2">⚡ Oferta válida para as próximas 47 vagas disponíveis.</p>
         <CountdownTimer />
         <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
