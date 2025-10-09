@@ -36,7 +36,7 @@ export default function Testimonials() {
   return (
     <section className="py-20 px-4 bg-gray-100 section-transition-top">
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-body text-gray-900 uppercase tracking-wider">
+        <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline text-gray-900 uppercase tracking-wider">
           Depoimentos <span className="text-purple-600">Reais</span>
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
