@@ -8,20 +8,26 @@
     },
     {
       "id": "testimonial-2",
-      "description": "Testimonial user avatar for @mari.videos",
+      "description": "Testimonial user avatar for jsferraz",
       "imageUrl": "https://i.imgur.com/CtCs9KT.jpg",
       "imageHint": "profile portrait"
     },
     {
       "id": "testimonial-3",
-      "description": "Testimonial user avatar for @pedrindograu",
+      "description": "Testimonial user avatar for erickfabio",
       "imageUrl": "https://i.imgur.com/Vknr9LK.jpg",
       "imageHint": "profile portrait"
     },
     {
       "id": "testimonial-4",
-      "description": "Testimonial user avatar for @jotaviral",
+      "description": "Testimonial user avatar for nelsonandrande",
       "imageUrl": "https://i.imgur.com/2OkUG6J.jpg",
+      "imageHint": "profile portrait"
+    },
+    {
+      "id": "testimonial-5",
+      "description": "Testimonial user avatar for @sortudo.do.grau",
+      "imageUrl": "https://picsum.photos/seed/lucky-winner/56/56",
       "imageHint": "profile portrait"
     }
   ]

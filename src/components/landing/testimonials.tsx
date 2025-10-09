@@ -1,31 +1,38 @@
 import Image from "next/image";
 import { Star, CheckCircle } from "lucide-react";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const testimonials = [
   {
     name: "@guilherme.grau",
     image: "https://i.postimg.cc/zGwszkvT/1-1-473x1024.png",
-    avatar: "https://i.imgur.com/iL5QgdI.jpg",
+    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-1')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "jsferraz",
     image: "https://i.postimg.cc/P5bgXMJ5/6-473x1024.png",
-    avatar: "https://i.imgur.com/CtCs9KT.jpg",
+    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-2')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "erickfabio",
     image: "https://i.postimg.cc/dVRbs930/8-473x1024.png",
-    avatar: "https://i.imgur.com/Vknr9LK.jpg",
+    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-3')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "nelsonandrande",
     image: "https://i.postimg.cc/ht8kD0vj/7-473x1024.png",
-    avatar: "https://i.imgur.com/2OkUG6J.jpg",
+    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-4')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
+  {
+    name: "@sortudo.do.grau",
+    image: "https://i.postimg.cc/fbbpZtPC/image.png",
+    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-5')?.imageUrl || '',
+    imageHint: "testimonial message screenshot"
+  }
 ];
 
 const Rating = () => (
@@ -48,14 +55,16 @@ const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] 
       />
     </div>
     <div className="mt-auto flex items-center gap-4 pt-4 border-t border-gray-200">
-      <Image
-        src={testimonial.avatar}
-        alt={testimonial.name}
-        width={56}
-        height={56}
-        className="w-14 h-14 rounded-full object-cover border-2 border-purple-400"
-        data-ai-hint="profile portrait"
-      />
+      {testimonial.avatar && (
+        <Image
+            src={testimonial.avatar}
+            alt={testimonial.name}
+            width={56}
+            height={56}
+            className="w-14 h-14 rounded-full object-cover border-2 border-purple-400"
+            data-ai-hint="profile portrait"
+        />
+      )}
       <div className="flex-grow">
         <div className="font-bold text-gray-900 text-lg">{testimonial.name}</div>
         <div className="flex items-center gap-2 text-sm text-green-600 font-semibold">
