@@ -13,7 +13,7 @@ export default function Different() {
   return (
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-            <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-headline">
+            <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-headline uppercase">
                 Por que o Pack Viral 244 é <span className="text-purple-400">diferente</span><br />
                 (e qualquer um consegue usar)
             </h2>
@@ -22,7 +22,7 @@ export default function Different() {
             </p>
             <div className="grid md:grid-cols-2 gap-6 mt-12">
                 {points.map((point, index) => (
-                    <div key={index} className="flex items-start gap-4">
+                    <div key={index} className="flex items-start gap-4 p-5 rounded-lg bg-gradient-to-br from-purple-900/20 to-black/30 border border-purple-800/50 backdrop-blur-sm transition-all hover:border-purple-600 hover:bg-purple-900/40">
                         <point.icon className="w-7 h-7 text-purple-400 flex-shrink-0 mt-1" />
                         <p className="text-lg text-gray-300">{point.text}</p>
                     </div>

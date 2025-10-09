@@ -4,7 +4,7 @@ export default function Promise() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-center text-3xl md:text-4xl font-black text-white leading-tight font-headline">
+        <h2 className="text-center text-3xl md:text-4xl font-black text-white leading-tight font-headline uppercase">
           Com o Pack Viral 244, você só entra no app<br />e já posta <span className="text-purple-400">pronto</span>.
         </h2>
         <p className="text-center text-white/70 text-lg mt-2">
