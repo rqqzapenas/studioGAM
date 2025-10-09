@@ -1,12 +1,12 @@
 import { Smartphone, Music, Scissors, Brain, Rocket, Hand, ArrowDown } from "lucide-react";
 
 const points = [
-    { icon: Scissors, text: "+200 Templates com zoom, cortes e glitch que prendem o olho em 1 segundo" },
-    { icon: Music, text: "+120 Músicas testadas que não derrubam o vídeo nem perdem alcance" },
-    { icon: Smartphone, text: "+80 Frases e figurinhas que forçam comentário e like" },
-    { icon: Brain, text: "Scripts + Hashtags prontos que quebram o algoritmo e aumentam entrega" },
-    { icon: Rocket, text: "Lista de páginas certas pra repost com chance real de viral" },
-    { icon: Hand, text: "Totalmente plug & play: edite direto do celular, com CapCut grátis" },
+    { icon: Scissors, text: <span>+200 <strong>Templates Prontos</strong>: Efeitos de zoom, cortes e glitch que transformam seu vídeo amador em uma produção <strong className="text-purple-400">viral</strong> em segundos.</span> },
+    { icon: Music, text: <span>+120 <strong>Músicas em Alta</strong>: Áudios testados que <strong className="text-purple-400">aumentam o alcance</strong> e não silenciam seu vídeo depois de postado.</span> },
+    { icon: Smartphone, text: <span>+80 <strong>Stickers e Frases de Impacto</strong>: Elementos que geram polêmica, forçam <strong className="text-purple-400">comentários e likes</strong>, e dão a personalidade que faltava.</span> },
+    { icon: Brain, text: <span>Scripts e Hashtags <strong>Anti-Flop</strong>: Copie e cole os segredos do algoritmo para <strong className="text-purple-400">aumentar a entrega</strong> e aparecer na For You.</span> },
+    { icon: Rocket, text: <span>Lista Secreta de <strong>Páginas de Repost</strong>: As páginas que realmente repostam e te dão o palco para um <strong className="text-purple-400">viral imediato</strong>.</span> },
+    { icon: Hand, text: <span>100% <strong>Pelo Celular</strong>: Edite tudo direto no CapCut grátis. É tão <strong className="text-purple-400">plug & play</strong> que até quem nunca editou consegue.</span> },
 ];
 
 export default function Different() {
