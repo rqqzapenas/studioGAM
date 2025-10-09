@@ -14,7 +14,7 @@ export default function Different() {
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
             <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-headline uppercase">
-                Por que o Pack Viral 244 é <span className="text-purple-400">diferente</span><br />
+                Por que o <span className="text-purple-400">Pack Viral 244</span> é diferente<br />
                 (e qualquer um consegue usar)
             </h2>
             <p className="text-center text-lg mt-4 text-white/70 max-w-2xl mx-auto">
