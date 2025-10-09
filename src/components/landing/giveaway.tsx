@@ -4,7 +4,7 @@ import { Gift, Flame } from "lucide-react";
 
 export default function Giveaway() {
   return (
-    <section className="py-20 px-4">
+    <section id="giveaway" className="py-20 px-4 scroll-mt-20">
       <div className="max-w-4xl mx-auto text-center p-8 rounded-2xl bg-gradient-to-br from-purple-900 via-purple-800 to-black border-2 border-purple-500 shadow-[0_0_40px_rgba(168,85,247,0.6)]">
         <div className="flex justify-center items-center gap-2 mb-4">
           <Gift className="w-8 h-8 text-yellow-300" />

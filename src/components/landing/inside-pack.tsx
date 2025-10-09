@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { PlayCircle, X } from "lucide-react";
+import { Gift, PlayCircle, X } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 const images = [
     { id: "pack-1", src: "https://i.imgur.com/v82b8aC.jpg", hint: "templates capcut" },
@@ -38,9 +39,11 @@ export default function InsidePack() {
             ))}
         </div>
         <div className="text-center">
-            <Button size="lg" className="bg-transparent border-2 border-purple-500 text-purple-400 font-black text-xl hover:scale-105 hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline" onClick={() => setLightboxOpen(true)}>
-                <PlayCircle className="mr-3" />
-                VER COMO FUNCIONA
+            <Button size="lg" asChild className="bg-transparent border-2 border-purple-500 text-purple-400 font-black text-xl hover:scale-105 hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline">
+              <Link href="#giveaway">
+                <Gift className="mr-3" />
+                VER PRÊMIO DO SORTEIO
+              </Link>
             </Button>
         </div>
       </div>
