@@ -135,4 +135,13 @@
       transform: translateY(100%);
       z-index: 5;
   }
+
+  .animate-scroll-loop {
+    animation: scroll-loop 40s linear infinite;
+  }
+
+  @keyframes scroll-loop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
 }

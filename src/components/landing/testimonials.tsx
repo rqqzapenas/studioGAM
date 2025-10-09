@@ -9,19 +9,19 @@ const testimonials = [
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@mari.videos",
+    name: "jsferraz",
     image: "https://i.postimg.cc/P5bgXMJ5/6-473x1024.png",
     avatar: "https://i.imgur.com/CtCs9KT.jpg",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@pedrindograu",
+    name: "erickfabio",
     image: "https://i.postimg.cc/dVRbs930/8-473x1024.png",
     avatar: "https://i.imgur.com/Vknr9LK.jpg",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@jotaviral",
+    name: "nelsonandrande",
     image: "https://i.postimg.cc/ht8kD0vj/7-473x1024.png",
     avatar: "https://i.imgur.com/2OkUG6J.jpg",
     imageHint: "testimonial message screenshot"
