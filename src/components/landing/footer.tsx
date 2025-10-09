@@ -1,8 +1,11 @@
 export default function Footer() {
   return (
     <footer className="bg-gray-900 py-8 px-4 text-center text-gray-400 text-sm border-t-4 border-red-600">
-      <p className="mb-2">Este conteúdo é independente, não afiliado ao CapCut, Meta ou TikTok.</p>
-      <p>Uso pessoal apenas. Todos os direitos reservados © 2025</p>
+      <div className="max-w-4xl mx-auto space-y-2">
+        <p>© 2025 Pack Viral PRO. Todos os direitos reservados.</p>
+        <p>Aviso legal e direitos autorais. Contato de suporte: suporte@packviralpro.com</p>
+        <p>“Este site não é afiliado ao Facebook, Meta ou TikTok.”</p>
+      </div>
     </footer>
   );
 }

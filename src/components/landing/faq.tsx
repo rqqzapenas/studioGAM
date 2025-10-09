@@ -1,38 +1,58 @@
-const faqs = [
-    {
-      question: "Funciona no CapCut Free?",
-      answer: "SIM! Não precisa de versão PRO, funciona 100% na versão grátis.",
-    },
-    {
-      question: "Como recebo o pack?",
-      answer: "Acesso IMEDIATO por link de download após confirmação do pagamento.",
-    },
-    {
-      question: "Preciso saber editar?",
-      answer: "NÃO! Vem tutorial completo ensinando tudo do zero.",
-    },
-    {
-      question: "Funciona pra Instagram e TikTok?",
-      answer: "SIM! Formato otimizado pra Reels, TikTok e Shorts.",
-    },
-  ];
-
-export default function Faq() {
-  return (
-    <section className="py-16 px-4 bg-black">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 text-yellow-400 font-headline">
-          DÚVIDAS FREQUENTES
-        </h2>
-        <div className="space-y-4">
-            {faqs.map((faq, index) => (
-                <div key={index} className="bg-gray-900 border-l-4 border-red-600 p-6 rounded-lg">
-                    <h3 className="text-xl font-bold text-yellow-300 mb-2 font-headline">{faq.question}</h3>
-                    <p className="text-gray-300">{faq.answer}</p>
-                </div>
-            ))}
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+  } from "@/components/ui/accordion"
+  
+  const faqs = [
+      {
+        question: "Funciona no CapCut grátis?",
+        answer: "Sim! O pack é 100% compatível com a versão gratuita do CapCut para celular e computador. Não precisa de assinatura PRO.",
+      },
+      {
+        question: "Quando recebo o material?",
+        answer: "O acesso é imediato! Assim que o pagamento for confirmado, você receberá um e-mail com o link para baixar todo o material.",
+      },
+      {
+        question: "Preciso saber editar?",
+        answer: "Não! O pack foi feito para ser simples. Acompanha tutoriais em vídeo que mostram o passo a passo de como aplicar tudo, mesmo que você seja iniciante.",
+      },
+      {
+        question: "Posso usar no celular?",
+        answer: "Com certeza! Todo o pack é otimizado para edição no celular, que é onde a maioria dos vídeos virais são criados.",
+      },
+      {
+        question: "Posso parcelar?",
+        answer: "Sim, o pagamento pode ser feito via PIX, boleto ou cartão de crédito, com opção de parcelamento no cartão.",
+      },
+      {
+        question: "Tem garantia mesmo?",
+        answer: "Sim! Você tem uma garantia incondicional de 30 dias. Se por qualquer motivo não gostar do pack, é só pedir o reembolso e devolvemos 100% do seu dinheiro.",
+      },
+    ];
+  
+  export default function Faq() {
+    return (
+      <section className="py-16 px-4 bg-black">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-12 text-yellow-400 font-headline">
+            PERGUNTAS FREQUENTES
+          </h2>
+          <Accordion type="single" collapsible className="w-full">
+              {faqs.map((faq, index) => (
+                  <AccordionItem key={index} value={`item-${index}`} className="bg-gray-900 border-l-4 border-red-600 rounded-lg mb-4 px-6">
+                      <AccordionTrigger className="text-xl text-left font-bold text-yellow-300 hover:no-underline font-headline">
+                          {faq.question}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-gray-300 text-base">
+                          {faq.answer}
+                      </AccordionContent>
+                  </AccordionItem>
+              ))}
+          </Accordion>
         </div>
-      </div>
-    </section>
-  );
-}
+      </section>
+    );
+  }
+  

@@ -1,0 +1,66 @@
+import { Button } from "../ui/button";
+import CountdownTimer from "./countdown-timer";
+import { Check, Star, X } from "lucide-react";
+
+export default function FinalOffer() {
+  return (
+    <section className="py-16 px-4 bg-gradient-to-b from-black via-red-950 to-black">
+      <div className="max-w-4xl mx-auto text-center">
+        <h2 className="text-4xl md:text-5xl font-black text-white mb-4 font-headline">OFERTA FINAL</h2>
+        <p className="text-yellow-400 font-bold text-lg mb-2">⚡ Oferta válida para as próximas 47 vagas disponíveis.</p>
+        <CountdownTimer />
+        <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
+            {/* Plano Básico */}
+            <div className="border-2 border-gray-600 rounded-2xl p-6 flex flex-col">
+                <h3 className="text-2xl font-bold text-gray-400 mb-4">Plano Básico</h3>
+                <div className="text-4xl font-black text-gray-500 mb-4">
+                    R$17<span className="text-2xl">,90</span>
+                </div>
+                <p className="text-gray-400 mb-6 flex-grow">Apenas o Pack Viral PRO com +200 templates.</p>
+                <ul className="text-left space-y-2 text-gray-400 mb-6">
+                    <li className="flex items-center gap-2">
+                        <X className="w-5 h-5 text-red-500" />
+                        <span>8 Bônus Exclusivos</span>
+                    </li>
+                     <li className="flex items-center gap-2">
+                        <X className="w-5 h-5 text-red-500" />
+                        <span>Acesso Vitalício</span>
+                    </li>
+                </ul>
+                <Button variant="outline" className="w-full mt-auto border-gray-500 text-gray-400 hover:bg-gray-700">Plano Básico</Button>
+            </div>
+
+            {/* Plano Completo */}
+            <div className="border-4 border-yellow-400 rounded-2xl p-6 flex flex-col bg-gray-900 relative">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-black px-4 py-1 rounded-full text-sm font-bold flex items-center gap-1">
+                    <Star className="w-4 h-4" />
+                    RECOMENDADO
+                </div>
+                <h3 className="text-3xl font-bold text-yellow-400 mb-4">PLANO COMPLETO</h3>
+                <div className="text-6xl font-black text-white mb-4">
+                    R$27<span className="text-4xl">,90</span>
+                </div>
+                <p className="text-yellow-300 mb-6 flex-grow">Pack + Todos os 8 Bônus Exclusivos + Acesso vitalício.</p>
+                <ul className="text-left space-y-2 text-white mb-6">
+                     <li className="flex items-center gap-2">
+                        <Check className="w-5 h-5 text-green-500" />
+                        <span>Pack Viral PRO (+200 templates)</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <Check className="w-5 h-5 text-green-500" />
+                        <span>Todos os 8 Bônus Exclusivos</span>
+                    </li>
+                     <li className="flex items-center gap-2">
+                        <Check className="w-5 h-5 text-green-500" />
+                        <span>Acesso Vitalício e Atualizações</span>
+                    </li>
+                </ul>
+                <Button className="w-full bg-gradient-to-r from-yellow-400 to-red-500 text-black font-black text-xl hover:scale-105 transform transition h-auto py-4 animate-pulse mt-auto">
+                    QUERO LIBERAR MEU PACK AGORA
+                </Button>
+            </div>
+        </div>
+      </div>
+    </section>
+  );
+}

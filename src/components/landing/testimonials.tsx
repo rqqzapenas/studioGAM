@@ -1,38 +1,33 @@
 import Image from "next/image";
-import { Flame } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Star } from "lucide-react";
 
 const testimonials = [
   {
-    id: "testimonial-1",
-    name: "@motoka_sp",
-    views: "12.3K visualizações",
-    quote: "\"Postei com esse pack e bati 12K em 1h mano\"",
+    name: "@guilherme.grau",
+    quote: "“Postei com esse pack e bati 8K views em 12h”",
+    avatar: "https://i.imgur.com/iL5QgdI.jpg"
   },
   {
-    id: "testimonial-2",
-    name: "@graubrabo021",
-    views: "8.7K visualizações",
-    quote: "\"Os mlk tão achando q sou editor profissa kkkkk\"",
+    name: "@mari.videos",
+    quote: "“Nem sabia editar, agora parece que tenho produtor”",
+    avatar: "https://i.imgur.com/CtCs9KT.jpg"
   },
   {
-    id: "testimonial-3",
-    name: "@wheeling_rj",
-    views: "15.1K visualizações",
-    quote: "\"@motokalokorj me repostou depois que usei\"",
+    name: "@pedrindograu",
+    quote: "“Meu vídeo foi repostado por 3 páginas grandes”",
+    avatar: "https://i.imgur.com/Vknr9LK.jpg"
   },
   {
-    id: "testimonial-4",
-    name: "@quebrada_grau",
-    views: "21.5K visualizações",
-    quote: "\"Meu vídeo mais viral saiu desse pack slk\"",
+    name: "@jotaviral",
+    quote: "“O pack já pagou 10x o que investi”",
+    avatar: "https://i.imgur.com/2OkUG6J.jpg"
   },
 ];
 
 const Rating = () => (
   <div className="flex gap-1 mt-3">
     {[...Array(5)].map((_, i) => (
-      <Flame key={i} className="w-5 h-5 text-red-500" fill="currentColor" />
+      <Star key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" />
     ))}
   </div>
 );
@@ -42,34 +37,27 @@ export default function Testimonials() {
     <section className="py-16 px-4 bg-black">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
-          <span className="text-red-500">QUEM USOU</span> <span className="text-yellow-400">JÁ VIRALIZOU</span>
+          <span className="text-red-500">DEPOIMENTOS</span> <span className="text-yellow-400">REAIS</span>
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          {testimonials.map((testimonial) => {
-            const image = PlaceHolderImages.find(p => p.id === testimonial.id);
-            return (
+          {testimonials.map((testimonial) => (
               <div key={testimonial.name} className="bg-gray-900 border-2 border-red-600 rounded-xl p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  {image && (
                     <Image
-                      src={image.imageUrl}
+                      src={testimonial.avatar}
                       alt={testimonial.name}
                       width={48}
                       height={48}
                       className="w-12 h-12 rounded-full object-cover"
-                      data-ai-hint={image.imageHint}
                     />
-                  )}
                   <div>
                     <div className="font-bold text-yellow-300">{testimonial.name}</div>
-                    <div className="text-sm text-gray-400">{testimonial.views}</div>
                   </div>
                 </div>
-                <p className="text-white font-semibold">{testimonial.quote}</p>
+                <p className="text-white font-semibold text-lg">{testimonial.quote}</p>
                 <Rating />
               </div>
-            );
-          })}
+            ))}
         </div>
       </div>
     </section>

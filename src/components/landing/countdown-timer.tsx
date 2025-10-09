@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { Clock } from 'lucide-react';
+import { AlarmClock } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export default function CountdownTimer({ className, iconClassName, text = "OFERTA EXPIRA EM" }: { className?: string; iconClassName?: string, text?: string }) {
+export default function CountdownTimer({ className }: { className?: string }) {
   const [timeLeft, setTimeLeft] = useState({
-    minutes: 8,
-    seconds: 28,
+    minutes: 14,
+    seconds: 59,
   });
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function CountdownTimer({ className, iconClassName, text = "OFERT
           return { minutes: prev.minutes - 1, seconds: 59 };
         }
         clearInterval(timer);
-        return prev;
+        return { minutes: 0, seconds: 0 };
       });
     }, 1000);
 
@@ -28,9 +28,9 @@ export default function CountdownTimer({ className, iconClassName, text = "OFERT
   }, []);
 
   return (
-    <div className={cn("flex items-center justify-center gap-3 text-red-500 font-bold", className)}>
-      <Clock className={cn("animate-pulse", iconClassName)} />
-      {text}: {String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}
+    <div className={cn("flex items-center justify-center gap-2 text-red-500 font-bold text-lg mb-6", className)}>
+      <AlarmClock className="animate-pulse" />
+      <span>A oferta termina em: {String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}</span>
     </div>
   );
 }
