@@ -4,6 +4,7 @@ import {
     AccordionItem,
     AccordionTrigger,
   } from "@/components/ui/accordion"
+import { HelpCircle } from "lucide-react";
   
   const faqs = [
       {
@@ -12,7 +13,7 @@ import {
       },
       {
         question: "Quando recebo o material?",
-        answer: "O acesso é imediato! Assim que o pagamento for confirmado, você receberá um e-mail com o link para baixar todo o material.",
+        answer: "O acesso é imediato! Assim que o pagamento for confirmado, você receberá um e-mail com o link para baixar todo o material e começar a usar.",
       },
       {
         question: "Preciso saber editar?",
@@ -28,24 +29,25 @@ import {
       },
       {
         question: "Tem garantia mesmo?",
-        answer: "Sim! Você tem uma garantia incondicional de 30 dias. Se por qualquer motivo não gostar do pack, é só pedir o reembolso e devolvemos 100% do seu dinheiro.",
+        answer: "Sim! Você tem uma garantia incondicional de 30 dias. Se por qualquer motivo não gostar do pack, é só pedir o reembolso e devolvemos 100% do seu dinheiro, sem burocracia.",
       },
     ];
   
   export default function Faq() {
     return (
-      <section className="py-16 px-4 bg-black/50">
+      <section className="py-20 px-4 bg-gray-100">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black text-center mb-12 text-gray-100 font-headline">
-            PERGUNTAS FREQUENTES
+          <h2 className="text-4xl md:text-5xl font-black text-center mb-12 text-gray-900 font-headline uppercase tracking-wider">
+            Perguntas Frequentes
           </h2>
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible className="w-full space-y-4">
               {faqs.map((faq, index) => (
-                  <AccordionItem key={index} value={`item-${index}`} className="bg-purple-900/30 border-l-4 border-purple-600 rounded-lg mb-4 px-6 backdrop-blur-sm">
-                      <AccordionTrigger className="text-xl text-left font-bold text-gray-200 hover:no-underline font-headline">
-                          {faq.question}
+                  <AccordionItem key={index} value={`item-${index}`} className="bg-white border border-gray-200 rounded-lg shadow-sm transition-all hover:shadow-md">
+                      <AccordionTrigger className="text-lg md:text-xl text-left font-bold text-gray-800 hover:no-underline px-6 py-4 flex items-center gap-4">
+                          <HelpCircle className="w-6 h-6 text-purple-600 flex-shrink-0"/>
+                          <span className="flex-1">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-gray-300 text-base">
+                      <AccordionContent className="text-gray-600 text-base leading-relaxed px-6">
                           {faq.answer}
                       </AccordionContent>
                   </AccordionItem>

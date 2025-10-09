@@ -1,31 +1,31 @@
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { Star, MessageSquareQuote } from "lucide-react";
 
 const testimonials = [
   {
     name: "@guilherme.grau",
-    quote: "“Postei com esse pack e bati 8K views em 12h”",
+    quote: "Postei com esse pack e bati 8K views em 12h. Insano!",
     avatar: "https://i.imgur.com/iL5QgdI.jpg"
   },
   {
     name: "@mari.videos",
-    quote: "“Nem sabia editar, agora parece que tenho produtor”",
+    quote: "Nem sabia editar direito, agora parece que tenho um produtor pessoal. A qualidade é outra.",
     avatar: "https://i.imgur.com/CtCs9KT.jpg"
   },
   {
     name: "@pedrindograu",
-    quote: "“Meu vídeo foi repostado por 3 páginas grandes”",
+    quote: "Meu vídeo foi repostado por 3 páginas grandes na primeira semana. Recomendo demais!",
     avatar: "https://i.imgur.com/Vknr9LK.jpg"
   },
   {
     name: "@jotaviral",
-    quote: "“O pack já pagou 10x o que investi”",
+    quote: "O pack se pagou 10x no primeiro mês só com a monetização que eu não conseguia antes.",
     avatar: "https://i.imgur.com/2OkUG6J.jpg"
   },
 ];
 
 const Rating = () => (
-  <div className="flex gap-1 mt-3">
+  <div className="flex gap-1 mt-4">
     {[...Array(5)].map((_, i) => (
       <Star key={i} className="w-5 h-5 text-blue-400" fill="currentColor" />
     ))}
@@ -34,28 +34,29 @@ const Rating = () => (
 
 export default function Testimonials() {
   return (
-    <section className="py-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
-          <span className="text-purple-400">DEPOIMENTOS</span> <span className="text-gray-100">REAIS</span>
+    <section className="py-20 px-4 bg-gray-100">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline text-gray-900 uppercase tracking-wider">
+          Depoimentos Reais
         </h2>
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-8">
           {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-purple-900/30 border-2 border-purple-700 rounded-xl p-6 backdrop-blur-sm">
-                <div className="flex items-center gap-4 mb-4">
+              <div key={testimonial.name} className="bg-white rounded-xl p-8 shadow-lg border border-gray-200 flex flex-col h-full">
+                <MessageSquareQuote className="w-10 h-10 text-purple-500 mb-4"/>
+                <p className="text-gray-700 font-medium text-lg leading-relaxed flex-grow">{testimonial.quote}</p>
+                <div className="mt-6 flex items-center gap-4">
                     <Image
                       src={testimonial.avatar}
                       alt={testimonial.name}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover border-2 border-blue-400"
+                      width={52}
+                      height={52}
+                      className="w-14 h-14 rounded-full object-cover border-2 border-purple-400"
                     />
-                  <div>
-                    <div className="font-bold text-blue-300">{testimonial.name}</div>
+                  <div className="flex-grow">
+                    <div className="font-bold text-gray-800 text-lg">{testimonial.name}</div>
+                    <Rating />
                   </div>
                 </div>
-                <p className="text-white font-semibold text-lg">{testimonial.quote}</p>
-                <Rating />
               </div>
             ))}
         </div>

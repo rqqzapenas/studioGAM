@@ -2,18 +2,22 @@ import { Button } from "../ui/button";
 
 export default function Hero() {
   return (
-    <section className="relative px-4 py-20 text-center">
-      <div className="absolute inset-0 bg-grid-purple-900/20 bg-grid-18 [mask-image:linear-gradient(to_bottom,white_0%,transparent_100%)] -z-10"></div>
+    <section className="relative px-4 py-24 md:py-32 text-center overflow-hidden">
+      <div className="absolute inset-0 bg-grid-purple-900/20 bg-grid-18 [mask-image:radial-gradient(ellipse_at_center,white_20%,transparent_70%)] opacity-50 -z-10"></div>
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight font-headline text-gray-100">
-          Transforme seus vídeos dando grau em{' '}
-          <span className="text-white">vídeos virais</span> que pegam mais de{' '}
-          <span className="text-purple-400">12K views</span> em menos de 24h!
+        <h1 className="text-5xl md:text-7xl font-black mb-6 leading-tight font-headline text-gray-100">
+          Transforme seus vídeos de Grau em{' '}
+          <span className="text-white relative inline-block">
+            Virais
+            <span className="absolute -bottom-2 left-0 w-full h-1.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></span>
+          </span>{' '}
+          de{' '}
+          <span className="text-blue-400">12K+ views</span> em 24h
         </h1>
-        <p className="text-xl md:text-2xl text-gray-300 mb-8">
+        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           Templates prontos, áudios sincronizados, frases, figurinhas e até lista de páginas pra te repostar.
         </p>
-        <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline shadow-[0_0_15px_rgba(79,70,229,0.8)]">
+        <Button size="lg" className="bg-gradient-to-r from-blue-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
           VER COMO FUNCIONA
         </Button>
       </div>

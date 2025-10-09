@@ -4,58 +4,60 @@ import { Check, Star, X } from "lucide-react";
 
 export default function FinalOffer() {
   return (
-    <section className="py-16 px-4">
+    <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-5xl font-black text-white mb-4 font-headline">OFERTA FINAL</h2>
+        <h2 className="text-5xl md:text-6xl font-black text-white mb-4 font-headline uppercase tracking-widest">Oferta Final</h2>
         <p className="text-blue-400 font-bold text-lg mb-2">⚡ Oferta válida para as próximas 47 vagas disponíveis.</p>
         <CountdownTimer />
         <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
             {/* Plano Básico */}
-            <div className="border-2 border-gray-700 rounded-2xl p-6 flex flex-col bg-black/30 backdrop-blur-sm">
-                <h3 className="text-2xl font-bold text-gray-400 mb-4">Plano Básico</h3>
+            <div className="border-2 border-gray-700 rounded-2xl p-8 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-gray-500">
+                <h3 className="text-2xl font-bold mb-4">Plano Básico</h3>
                 <div className="text-4xl font-black text-gray-500 mb-4">
                     R$17<span className="text-2xl">,90</span>
                 </div>
-                <p className="text-gray-400 mb-6 flex-grow">Apenas o Pack Viral PRO com +200 templates.</p>
-                <ul className="text-left space-y-2 text-gray-400 mb-6">
-                    <li className="flex items-center gap-2">
-                        <X className="w-5 h-5 text-red-500" />
+                <p className="mb-6 flex-grow">Apenas o Pack Viral PRO com +200 templates.</p>
+                <ul className="text-left space-y-3 mb-8">
+                    <li className="flex items-center gap-3">
+                        <X className="w-5 h-5 text-red-500 flex-shrink-0" />
                         <span>8 Bônus Exclusivos</span>
                     </li>
-                     <li className="flex items-center gap-2">
-                        <X className="w-5 h-5 text-red-500" />
+                     <li className="flex items-center gap-3">
+                        <X className="w-5 h-5 text-red-500 flex-shrink-0" />
                         <span>Acesso Vitalício</span>
                     </li>
                 </ul>
-                <Button variant="outline" className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-700 hover:text-white">Plano Básico</Button>
+                <Button variant="outline" className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
+                    Plano Básico
+                </Button>
             </div>
 
             {/* Plano Completo */}
-            <div className="border-2 border-blue-500 rounded-2xl p-6 flex flex-col bg-purple-900/30 backdrop-blur-sm relative shadow-[0_0_25px_rgba(79,70,229,0.5)]">
+            <div className="border-2 border-blue-500 rounded-2xl p-8 flex flex-col bg-gradient-to-br from-purple-900/50 to-blue-800/40 backdrop-blur-md relative shadow-[0_0_35px_rgba(79,70,229,0.6)]">
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-500 text-black px-4 py-1 rounded-full text-sm font-bold flex items-center gap-1 shadow-lg">
                     <Star className="w-4 h-4" />
                     RECOMENDADO
                 </div>
-                <h3 className="text-3xl font-bold text-blue-300 mb-4">PLANO COMPLETO</h3>
+                <h3 className="text-3xl font-black text-blue-300 mb-4 uppercase tracking-wider">Plano Completo</h3>
                 <div className="text-6xl font-black text-white mb-4">
                     R$27<span className="text-4xl">,90</span>
                 </div>
                 <p className="text-blue-200 mb-6 flex-grow">Pack + Todos os 8 Bônus Exclusivos + Acesso vitalício.</p>
-                <ul className="text-left space-y-2 text-white mb-6">
-                     <li className="flex items-center gap-2">
-                        <Check className="w-5 h-5 text-green-500" />
+                <ul className="text-left space-y-3 text-white mb-8">
+                     <li className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
                         <span>Pack Viral PRO (+200 templates)</span>
                     </li>
-                    <li className="flex items-center gap-2">
-                        <Check className="w-5 h-5 text-green-500" />
+                    <li className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
                         <span>Todos os 8 Bônus Exclusivos</span>
                     </li>
-                     <li className="flex items-center gap-2">
-                        <Check className="w-5 h-5 text-green-500" />
+                     <li className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
                         <span>Acesso Vitalício e Atualizações</span>
                     </li>
                 </ul>
-                <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 animate-pulse mt-auto shadow-[0_0_15px_rgba(79,70,229,0.8)]">
+                <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
                     QUERO LIBERAR MEU PACK AGORA
                 </Button>
             </div>

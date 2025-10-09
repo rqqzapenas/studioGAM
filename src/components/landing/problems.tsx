@@ -10,21 +10,21 @@ const problemsList = [
 
 export default function Problems() {
   return (
-    <section className="py-16 px-4">
+    <section className="py-20 px-4 bg-gray-100 text-gray-800">
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-black mb-4 font-headline text-gray-100">
-          VOCÊ JÁ PASSOU POR ISSO?
+        <h2 className="text-4xl md:text-5xl font-black mb-10 font-headline uppercase tracking-wider">
+          Você já passou por isso?
         </h2>
         <div className="space-y-4 text-left my-8">
           {problemsList.map((problem, index) => (
-            <div key={index} className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-purple-600 backdrop-blur-sm">
-              <XCircle className="w-6 h-6 text-purple-400 flex-shrink-0" />
-              <p className="text-lg text-gray-300">{problem}</p>
+            <div key={index} className="flex items-center gap-4 bg-white p-5 rounded-lg shadow-md border-l-4 border-purple-500">
+              <XCircle className="w-7 h-7 text-purple-500 flex-shrink-0" />
+              <p className="text-lg font-semibold text-gray-700">{problem}</p>
             </div>
           ))}
         </div>
-        <p className="text-xl text-blue-300 font-bold">
-          Se você já sentiu isso, então o que vem a seguir foi feito pra você.
+        <p className="text-xl text-purple-700 font-bold leading-relaxed">
+          Se você se identificou, o que vem a seguir foi feito pra você.
         </p>
       </div>
     </section>

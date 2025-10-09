@@ -92,8 +92,8 @@
 
 @layer utilities {
   .animated-gradient {
-    background-size: 200% 200%;
-    animation: gradient-animation 15s ease infinite;
+    background-size: 300% 300%;
+    animation: gradient-animation 20s ease infinite;
   }
 
   @keyframes gradient-animation {
@@ -106,5 +106,27 @@
     100% {
       background-position: 0% 50%;
     }
+  }
+
+  .animated-glow {
+    animation: glow-animation 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-animation {
+    0%, 100% {
+      box-shadow: 0 0 5px theme('colors.blue.500'), 0 0 10px theme('colors.blue.500'), 0 0 20px theme('colors.purple.600');
+    }
+    50% {
+      box-shadow: 0 0 10px theme('colors.blue.400'), 0 0 20px theme('colors.blue.400'), 0 0 30px theme('colors.purple.500');
+    }
+  }
+
+  #fluid-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
   }
 }
