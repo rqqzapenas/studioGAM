@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section className="relative px-4 py-24 md:py-32 text-center overflow-hidden h-[80vh] md:h-screen flex flex-col justify-center items-center">
       <video
-        src="/video_01.mp4"
+        src="/video_02.mp4"
         autoPlay
         muted
         loop
