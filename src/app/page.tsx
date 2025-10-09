@@ -1,5 +1,4 @@
 import AlertBar from "@/components/landing/alert-bar";
-import Benefits from "@/components/landing/benefits";
 import Bonuses from "@/components/landing/bonuses";
 import CtaMobile from "@/components/landing/cta-mobile";
 import Different from "@/components/landing/different";
@@ -12,9 +11,9 @@ import InsidePack from "@/components/landing/inside-pack";
 import Problems from "@/components/landing/problems";
 import Promise from "@/components/landing/promise";
 import Testimonials from "@/components/landing/testimonials";
-import WhatYouGet from "@/components/landing/what-you-get";
 import Giveaway from "@/components/landing/giveaway";
 import { ArrowDown } from "lucide-react";
+import WhatYouGet from "@/components/landing/what-you-get";
 
 export default function Home() {
   return (
@@ -26,16 +25,11 @@ export default function Home() {
       <Different />
       <InsidePack />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
-        <span>E além de tudo isso, você ainda leva mais vantagens</span>
-        <ArrowDown className="w-6 h-6 animate-bounce" />
-      </div>
-      <Benefits />
-      <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
         <span>Você não tá comprando só arquivos. Você tá entrando num movimento viral.</span>
         <ArrowDown className="w-6 h-6 animate-bounce" />
       </div>
       <WhatYouGet />
-       <div className="text-white text-center font-bold text-xl py-12">
+      <div className="text-white text-center font-bold text-xl py-12">
         Já seria bom demais com só isso, mas você ainda vai ganhar mais:
       </div>
       <Bonuses />
