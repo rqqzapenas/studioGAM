@@ -1,14 +1,11 @@
 import { Gift, Sparkles } from "lucide-react";
 
 const bonuses = [
-    { text: "100 Figurinhas Virais de Grau: Os memes do momento pra colar nos seus stories e reels.", isMostValuable: false },
-    { text: "Hashtags e Frases Testadas: Copie e cole as legendas que o algoritmo AMA.", isMostValuable: false },
-    { text: "Lista Secreta de Páginas de Repost: As páginas que realmente repostam e te dão palco.", isMostValuable: false },
-    { text: "Templates Extras para Reels e Shorts: Formatos exclusivos que ninguém mais tem.", isMostValuable: false },
-    { text: "Pack de Músicas Bônus Anti-Block: Funks e trapfunk liberados pra monetizar sem medo.", isMostValuable: false },
-    { text: "Tutorial Completo em Vídeo: Do zero ao viral, mastigado pra você.", isMostValuable: false },
-    { text: "Comunidade Exclusiva no Telegram: Network, dicas e desafios que valem prêmios.", isMostValuable: false },
     { text: "Acesso Vitalício com Atualizações Mensais: Seu pack nunca fica velho, sempre com novidade.", isMostValuable: true },
+    { text: "Comunidade Exclusiva no Telegram: Network, dicas e desafios que valem prêmios.", isMostValuable: false },
+    { text: "Tutorial Completo em Vídeo: Do zero ao viral, mastigado pra você.", isMostValuable: false },
+    { text: "Pack de Músicas Bônus Anti-Block: Funks e trapfunk liberados pra monetizar sem medo.", isMostValuable: false },
+    { text: "Lista Secreta de Páginas de Repost: As páginas que realmente repostam e te dão palco.", isMostValuable: false },
 ];
 
 export default function Bonuses() {
