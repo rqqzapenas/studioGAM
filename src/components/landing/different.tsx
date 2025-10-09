@@ -14,8 +14,8 @@ export default function Different() {
     <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
             <h2 className="text-white text-3xl md:text-4xl font-black text-center leading-snug font-headline uppercase">
-                Por que o <span className="text-purple-400">Pack Viral 244</span> é diferente<br />
-                (e qualquer um consegue usar)
+                COM O <span className="text-purple-400">PACK VIRAL 244</span>, VOCÊ SÓ ENTRA NO APP<br />
+                E JÁ POSTA PRONTO.
             </h2>
             <p className="text-center text-lg mt-4 text-white/70 max-w-2xl mx-auto">
                 Tudo já vem pronto. Você só cola, posta e viraliza. Mesmo se só tiver o CapCut gratuito no celular.
