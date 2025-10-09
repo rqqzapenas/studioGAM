@@ -11,10 +11,10 @@ export default function Hero() {
         playsInline
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
       />
-      <div className="absolute inset-0 bg-black/50 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-purple-900/60 z-0"></div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight font-headline text-gray-100">
+        <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight font-headline text-gray-100" style={{ textShadow: '0 0 15px rgba(168, 85, 247, 0.5)' }}>
           Transforme seus vídeos de Grau em{' '}
           <span className="text-purple-400 relative inline-block">
             Virais de +12K views

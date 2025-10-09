@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Star, MessageSquareQuote } from "lucide-react";
+import { Star, MessageSquareQuote, CheckCircle } from "lucide-react";
 
 const testimonials = [
   {
@@ -25,7 +25,7 @@ const testimonials = [
 ];
 
 const Rating = () => (
-  <div className="flex gap-1 mt-4">
+  <div className="flex gap-1">
     {[...Array(5)].map((_, i) => (
       <Star key={i} className="w-5 h-5 text-purple-400" fill="currentColor" />
     ))}
@@ -34,28 +34,33 @@ const Rating = () => (
 
 export default function Testimonials() {
   return (
-    <section className="py-20 px-4 bg-gray-100">
+    <section className="py-20 px-4 bg-gray-100 section-transition-top">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline text-gray-900 uppercase tracking-wider">
           Depoimentos Reais
         </h2>
         <div className="grid md:grid-cols-2 gap-8">
           {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-white rounded-xl p-8 shadow-lg border border-gray-200 flex flex-col h-full">
+              <div key={testimonial.name} className="bg-white rounded-xl p-8 shadow-lg border border-gray-200 flex flex-col h-full transition-all hover:shadow-2xl hover:border-purple-300">
                 <MessageSquareQuote className="w-10 h-10 text-purple-500 mb-4"/>
                 <p className="text-gray-700 font-medium text-lg leading-relaxed flex-grow">{testimonial.quote}</p>
-                <div className="mt-6 flex items-center gap-4">
+                <div className="mt-6 flex items-center gap-4 pt-6 border-t border-gray-200">
                     <Image
                       src={testimonial.avatar}
                       alt={testimonial.name}
-                      width={52}
-                      height={52}
+                      width={56}
+                      height={56}
                       className="w-14 h-14 rounded-full object-cover border-2 border-purple-400"
+                      data-ai-hint="profile portrait"
                     />
                   <div className="flex-grow">
-                    <div className="font-bold text-gray-800 text-lg">{testimonial.name}</div>
-                    <Rating />
+                    <div className="font-bold text-gray-900 text-lg">{testimonial.name}</div>
+                    <div className="flex items-center gap-2 text-sm text-green-600 font-semibold">
+                      <CheckCircle className="w-4 h-4"/>
+                      <span>Usuário Verificado</span>
+                    </div>
                   </div>
+                   <Rating />
                 </div>
               </div>
             ))}

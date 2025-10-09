@@ -13,10 +13,11 @@ import Problems from "@/components/landing/problems";
 import Promise from "@/components/landing/promise";
 import Testimonials from "@/components/landing/testimonials";
 import WhatYouGet from "@/components/landing/what-you-get";
+import Giveaway from "@/components/landing/giveaway";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white animated-gradient">
       <AlertBar />
       <Hero />
       <Problems />
@@ -26,6 +27,7 @@ export default function Home() {
       <Benefits />
       <WhatYouGet />
       <Bonuses />
+      <Giveaway />
       <Testimonials />
       <Guarantee />
       <FinalOffer />
