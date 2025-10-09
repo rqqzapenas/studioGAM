@@ -24,10 +24,6 @@ export default function Home() {
         <span>Se você se identificou com isso, então se prepara porque…</span>
         <ArrowDown className="w-6 h-6 text-purple-500" />
       </div>
-      <div className="text-center text-xl font-bold text-purple-400 mt-10 animate-bounce flex flex-col items-center gap-2">
-        <span className="mb-2">Olha por que isso aqui é tão diferente de tudo que já viu</span>
-        <ArrowDown className="w-6 h-6" />
-      </div>
       <Different />
       <InsidePack />
       <div className="text-white text-center font-bold text-xl py-12 flex flex-col items-center gap-2">
