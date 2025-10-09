@@ -9,7 +9,6 @@ import Guarantee from "@/components/landing/guarantee";
 import Hero from "@/components/landing/hero";
 import InsidePack from "@/components/landing/inside-pack";
 import Problems from "@/components/landing/problems";
-import Promise from "@/components/landing/promise";
 import Testimonials from "@/components/landing/testimonials";
 import Giveaway from "@/components/landing/giveaway";
 import WhatYouGet from "@/components/landing/what-you-get";
@@ -25,7 +24,6 @@ export default function Home() {
         <span>Se você se identificou com isso, então se prepara porque…</span>
         <ArrowDown className="w-6 h-6 text-purple-500" />
       </div>
-      <Promise />
       <div className="text-center text-xl font-bold text-purple-400 mt-10 animate-bounce flex flex-col items-center gap-2">
         <span className="mb-2">Olha por que isso aqui é tão diferente de tudo que já viu</span>
         <ArrowDown className="w-6 h-6" />
