@@ -1,44 +1,72 @@
 "use client";
 import Image from "next/image";
 import { Button } from "../ui/button";
-import { Gift, PlayCircle, X } from "lucide-react";
-import { useState } from "react";
+import { Gift } from "lucide-react";
 import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import React from "react";
 
 const images = [
-    { id: "pack-1", src: "https://i.imgur.com/v82b8aC.jpg", hint: "templates capcut" },
-    { id: "pack-2", src: "https://i.imgur.com/kH8pCah.jpg", hint: "video editing" },
-    { id: "pack-3", src: "https://i.imgur.com/W2d2SgT.jpg", hint: "pdf guide" },
-    { id: "pack-4", src: "https://i.imgur.com/E13rYgL.jpg", hint: "organized folders" }
+    { id: "pack-1", src: "https://i.postimg.cc/NF7RSZJ9/celular-figurinhas-774x1024.png", alt: "Figurinhas aplicadas em um celular", hint: "stickers on phone" },
+    { id: "pack-2", src: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png", alt: "Coleção de figurinhas para vídeos", hint: "stickers collection" },
+    { id: "pack-3", src: "https://i.postimg.cc/MZy0njWy/imgi-18-987ecda9-003f-43f2-b5c5-238d660f9782.png", alt: "Templates de edição de vídeo", hint: "video templates" },
+    { id: "pack-4", src: "https://i.postimg.cc/44zvYhJD/imgi-24-c79ef4fa-b6e6-4ebb-bdb0-c9eb06423691.png", alt: "Efeitos de vídeo", hint: "video effects" },
+    { id: "pack-5", src: "https://i.postimg.cc/mZQ3PFb0/imgi-22-fbfd5bb0-2180-45bd-9a1f-3bdff90a5f44.png", alt: "Mais templates de edição", hint: "editing templates" },
+    { id: "pack-6", src: "https://i.postimg.cc/fyjYp123/imgi-20-5906ea17-87a3-4646-a34d-9bf916bae836.png", alt: "Outra visualização de templates", hint: "templates preview" }
 ];
 
-const texts = [
-    "Prints dos templates dentro do CapCut",
-    "Vídeo “antes e depois” mostrando o efeito",
-    "Preview do PDF “Guia de Viralização”",
-    "Pastas organizadas por tipo: áudio, template, efeito, sticker"
-]
 
 export default function InsidePack() {
-    const [lightboxOpen, setLightboxOpen] = useState(false);
+    const plugin = React.useRef(
+        Autoplay({ delay: 2000, stopOnInteraction: false, stopOnMouseEnter: true })
+    );
 
     return (
     <section className="py-16 px-4">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
             <span className="text-purple-400">VEJA O PACK</span> <span className="text-gray-100">POR DENTRO</span>
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            {images.map((image, index) => (
-                <div key={image.id} className="group text-center">
-                    <div className="aspect-square bg-gray-900 rounded-lg overflow-hidden border-2 border-purple-700 transform group-hover:scale-105 transition-transform group-hover:shadow-[0_0_20px_rgba(168,85,247,0.5)]">
-                        <Image src={image.src} alt={texts[index]} width={300} height={300} className="w-full h-full object-cover" data-ai-hint={image.hint} />
-                    </div>
-                    <p className="mt-3 text-sm font-semibold text-gray-300">{texts[index]}</p>
-                </div>
-            ))}
-        </div>
-        <div className="text-center">
+        
+        <Carousel
+            plugins={[plugin.current]}
+            className="w-full"
+            opts={{
+                align: "start",
+                loop: true,
+            }}
+        >
+            <CarouselContent className="-ml-4">
+                {images.map((image) => (
+                    <CarouselItem key={image.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                        <div className="p-1">
+                            <Card className="overflow-hidden border-2 border-purple-700 bg-gray-900 rounded-lg group-hover:shadow-[0_0_20px_rgba(168,85,247,0.5)]">
+                                <CardContent className="p-0">
+                                     <div className="aspect-[3/4] relative">
+                                        <Image 
+                                            src={image.src} 
+                                            alt={image.alt}
+                                            fill
+                                            className="object-cover w-full h-full"
+                                            data-ai-hint={image.hint}
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                        />
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </div>
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+        </Carousel>
+
+        <div className="text-center mt-12">
             <Button size="lg" asChild className="bg-transparent border-2 border-purple-500 text-purple-400 font-black text-xl hover:scale-105 hover:bg-purple-500 hover:text-black transform transition h-auto py-4 px-10 font-headline">
               <Link href="#giveaway">
                 <Gift className="mr-3" />
@@ -47,28 +75,6 @@ export default function InsidePack() {
             </Button>
         </div>
       </div>
-
-      {lightboxOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center p-4 backdrop-blur-sm" onClick={() => setLightboxOpen(false)}>
-            <div className="relative w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-                <button onClick={() => setLightboxOpen(false)} className="absolute -top-10 right-0 text-white hover:text-purple-400 transition-colors z-10">
-                    <X size={32} />
-                </button>
-                <div className="aspect-video bg-black rounded-lg shadow-[0_0_30px_rgba(168,85,247,0.7)] border border-purple-700">
-                    <iframe 
-                        width="100%" 
-                        height="100%" 
-                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
-                        title="YouTube video player" 
-                        frameBorder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowFullScreen
-                        className="rounded-lg">
-                    </iframe>
-                </div>
-            </div>
-        </div>
-      )}
     </section>
   );
 }
