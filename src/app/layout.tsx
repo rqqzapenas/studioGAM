@@ -17,10 +17,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Poppins:wght@700;900&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body bg-black text-white antialiased overflow-x-hidden">
+      <body className="font-body bg-gradient-to-br from-black via-purple-950 to-black text-white antialiased overflow-x-hidden animated-gradient">
         {children}
         <Toaster />
       </body>

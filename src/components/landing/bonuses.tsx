@@ -13,17 +13,17 @@ const bonuses = [
 
 export default function Bonuses() {
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-red-900 to-black">
+    <section className="py-16 px-4 bg-black/30">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-yellow-400 text-black text-center py-3 rounded-t-2xl font-black text-2xl font-headline">
+        <div className="bg-blue-500 text-black text-center py-3 rounded-t-2xl font-black text-2xl font-headline shadow-[0_0_20px_rgba(79,70,229,0.7)]">
           BÔNUS EXCLUSIVOS (DISPONÍVEIS HOJE)
         </div>
-        <div className="bg-gradient-to-br from-yellow-500 to-red-600 p-8 rounded-b-2xl border-4 border-yellow-400">
+        <div className="bg-gradient-to-br from-purple-900 to-blue-900/80 p-8 rounded-b-2xl border-2 border-blue-500">
           <div className="grid md:grid-cols-2 gap-6">
             {bonuses.map((bonus, index) => (
                 <div key={index} className="flex items-start gap-4">
-                    <div className="flex-shrink-0 bg-black rounded-full p-2">
-                        <Gift className="w-6 h-6 text-yellow-300" />
+                    <div className="flex-shrink-0 bg-black/50 rounded-full p-2 border border-blue-400">
+                        <Gift className="w-6 h-6 text-blue-300" />
                     </div>
                     <div>
                         <p className="text-lg text-gray-200"><span className="font-bold text-white">BÔNUS #{index + 1}:</span> {bonus}</p>

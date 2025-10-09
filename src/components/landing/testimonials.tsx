@@ -27,31 +27,31 @@ const testimonials = [
 const Rating = () => (
   <div className="flex gap-1 mt-3">
     {[...Array(5)].map((_, i) => (
-      <Star key={i} className="w-5 h-5 text-yellow-400" fill="currentColor" />
+      <Star key={i} className="w-5 h-5 text-blue-400" fill="currentColor" />
     ))}
   </div>
 );
 
 export default function Testimonials() {
   return (
-    <section className="py-16 px-4 bg-black">
+    <section className="py-16 px-4">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
-          <span className="text-red-500">DEPOIMENTOS</span> <span className="text-yellow-400">REAIS</span>
+          <span className="text-purple-400">DEPOIMENTOS</span> <span className="text-gray-100">REAIS</span>
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           {testimonials.map((testimonial) => (
-              <div key={testimonial.name} className="bg-gray-900 border-2 border-red-600 rounded-xl p-6">
-                <div className="flex items-center gap-3 mb-4">
+              <div key={testimonial.name} className="bg-purple-900/30 border-2 border-purple-700 rounded-xl p-6 backdrop-blur-sm">
+                <div className="flex items-center gap-4 mb-4">
                     <Image
                       src={testimonial.avatar}
                       alt={testimonial.name}
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-full object-cover"
+                      className="w-12 h-12 rounded-full object-cover border-2 border-blue-400"
                     />
                   <div>
-                    <div className="font-bold text-yellow-300">{testimonial.name}</div>
+                    <div className="font-bold text-blue-300">{testimonial.name}</div>
                   </div>
                 </div>
                 <p className="text-white font-semibold text-lg">{testimonial.quote}</p>

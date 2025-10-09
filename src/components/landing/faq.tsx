@@ -34,15 +34,15 @@ import {
   
   export default function Faq() {
     return (
-      <section className="py-16 px-4 bg-black">
+      <section className="py-16 px-4 bg-black/50">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-black text-center mb-12 text-yellow-400 font-headline">
+          <h2 className="text-3xl md:text-4xl font-black text-center mb-12 text-gray-100 font-headline">
             PERGUNTAS FREQUENTES
           </h2>
           <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
-                  <AccordionItem key={index} value={`item-${index}`} className="bg-gray-900 border-l-4 border-red-600 rounded-lg mb-4 px-6">
-                      <AccordionTrigger className="text-xl text-left font-bold text-yellow-300 hover:no-underline font-headline">
+                  <AccordionItem key={index} value={`item-${index}`} className="bg-purple-900/30 border-l-4 border-purple-600 rounded-lg mb-4 px-6 backdrop-blur-sm">
+                      <AccordionTrigger className="text-xl text-left font-bold text-gray-200 hover:no-underline font-headline">
                           {faq.question}
                       </AccordionTrigger>
                       <AccordionContent className="text-gray-300 text-base">

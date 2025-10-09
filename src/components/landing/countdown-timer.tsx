@@ -28,7 +28,7 @@ export default function CountdownTimer({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div className={cn("flex items-center justify-center gap-2 text-red-500 font-bold text-lg mb-6", className)}>
+    <div className={cn("flex items-center justify-center gap-2 text-blue-400 font-bold text-lg mb-6", className)}>
       <AlarmClock className="animate-pulse" />
       <span>A oferta termina em: {String(timeLeft.minutes).padStart(2, '0')}:{String(timeLeft.seconds).padStart(2, '0')}</span>
     </div>
