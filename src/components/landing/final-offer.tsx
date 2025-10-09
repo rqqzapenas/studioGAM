@@ -6,30 +6,35 @@ export default function FinalOffer() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-5xl md:text-6xl font-black text-white mb-4 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
+        <h2 className="text-5xl md:text-6xl font-black text-white mb-2 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
         <p className="text-white font-bold text-lg mb-2">⚡ Oferta válida para as <span className="text-purple-400">próximas 47 vagas</span> disponíveis.</p>
         <CountdownTimer />
         <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
             {/* Plano Básico */}
-            <div className="border-2 border-gray-700 rounded-2xl p-8 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-gray-500">
+            <div className="border-2 border-purple-800/80 rounded-2xl p-8 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-purple-700">
                 <h3 className="text-2xl font-bold mb-4">Plano Básico</h3>
                 <div className="text-4xl font-black text-gray-500 mb-4">
                     R$17<span className="text-2xl">,90</span>
                 </div>
-                <p className="mb-6 flex-grow">Apenas o Pack Viral PRO com +200 templates.</p>
+                <p className="mb-6 flex-grow text-gray-300">Apenas o Pack Viral com os templates e materiais de edição.</p>
                 <ul className="text-left space-y-3 mb-8">
                     <li className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
+                        <span>Pack Viral PRO (+200 templates)</span>
+                    </li>
+                    <li className="flex items-center gap-3">
                         <X className="w-5 h-5 text-red-500 flex-shrink-0" />
-                        <span>8 Bônus Exclusivos</span>
+                        <span className="line-through">8 Bônus Exclusivos</span>
                     </li>
                      <li className="flex items-center gap-3">
                         <X className="w-5 h-5 text-red-500 flex-shrink-0" />
-                        <span>Acesso Vitalício</span>
+                        <span className="line-through">Acesso Vitalício</span>
                     </li>
                 </ul>
                 <Button variant="outline" className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
-                    Plano Básico
+                    Assinar Plano Básico
                 </Button>
+                <p className="text-xs text-center mt-3 text-purple-400/70">O plano Completo é mais vantajoso. Confira ao lado &rarr;</p>
             </div>
 
             {/* Plano Completo */}
@@ -39,10 +44,13 @@ export default function FinalOffer() {
                     RECOMENDADO
                 </div>
                 <h3 className="text-3xl font-black text-purple-300 mb-4 uppercase tracking-wider">Plano Completo</h3>
-                <div className="text-6xl font-black text-white mb-4">
-                    R$27<span className="text-4xl">,90</span>
+                <div className="mb-4">
+                    <span className="text-2xl text-red-500 line-through mr-2">de R$197</span>
+                    <div className="text-6xl font-black text-white inline-block">
+                        R$27<span className="text-4xl">,90</span>
+                    </div>
                 </div>
-                <p className="text-purple-200 mb-6 flex-grow">Pack + Todos os 8 Bônus Exclusivos + Acesso vitalício.</p>
+                <p className="text-purple-200 mb-6 flex-grow">Acesso completo ao Pack PRO + Todos os 8 Bônus + Acesso vitalício.</p>
                 <ul className="text-left space-y-3 text-white mb-8">
                      <li className="flex items-center gap-3">
                         <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
@@ -60,6 +68,7 @@ export default function FinalOffer() {
                 <Button className="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
                     QUERO LIBERAR MEU PACK AGORA
                 </Button>
+                 <p className="text-xs text-center mt-3 text-purple-300/80">Pagamento único. Acesso imediato.</p>
             </div>
         </div>
       </div>

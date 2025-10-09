@@ -25,7 +25,7 @@ import { HelpCircle } from "lucide-react";
       },
       {
         question: "Posso parcelar?",
-        answer: "Sim, o pagamento pode ser feito via PIX, boleto ou cartão de crédito, com opção de parcelamento no cartão.",
+        answer: "O valor de R$27,90 é para pagamento único (à vista) no PIX ou crédito. Você também pode parcelar no cartão, mas haverá um pequeno acréscimo de juros da operadora.",
       },
       {
         question: "Tem garantia mesmo?",

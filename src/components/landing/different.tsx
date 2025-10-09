@@ -1,12 +1,12 @@
 import { Smartphone, Music, Scissors, Brain, Rocket, Hand, ArrowDown } from "lucide-react";
 
 const points = [
-    { icon: Scissors, text: <span>+200 <strong>Templates Prontos</strong>: Efeitos de zoom, cortes e glitch que transformam seu vídeo amador em uma produção <strong className="text-purple-400">viral</strong> em segundos.</span> },
-    { icon: Music, text: <span>+120 <strong>Músicas em Alta</strong>: Áudios testados que <strong className="text-purple-400">aumentam o alcance</strong> e não silenciam seu vídeo depois de postado.</span> },
-    { icon: Smartphone, text: <span>+80 <strong>Stickers e Frases de Impacto</strong>: Elementos que geram polêmica, forçam <strong className="text-purple-400">comentários e likes</strong>, e dão a personalidade que faltava.</span> },
-    { icon: Brain, text: <span>Scripts e Hashtags <strong>Anti-Flop</strong>: Copie e cole os segredos do algoritmo para <strong className="text-purple-400">aumentar a entrega</strong> e aparecer na For You.</span> },
-    { icon: Rocket, text: <span>Lista Secreta de <strong>Páginas de Repost</strong>: As páginas que realmente repostam e te dão o palco para um <strong className="text-purple-400">viral imediato</strong>.</span> },
-    { icon: Hand, text: <span>100% <strong>Pelo Celular</strong>: Edite tudo direto no CapCut grátis. É tão <strong className="text-purple-400">plug & play</strong> que até quem nunca editou consegue.</span> },
+    { icon: Scissors, text: <span>+200 <strong>Templates na Mão</strong>: É só colar o vídeo e já era. Os efeito de zoom e os corte que deixam o vídeo <strong className="text-purple-400">chave</strong> tão tudo pronto.</span> },
+    { icon: Music, text: <span>+120 <strong>Funk que tá no Hype</strong>: As braba que tão estourando, sem risco do TikTok <strong className="text-purple-400">mutar seu vídeo</strong>.</span> },
+    { icon: Smartphone, text: <span>+80 <strong>Figurinha e Frase de Vilão</strong>: Pra tu tacar no vídeo, gerar comentário e fazer os outros <strong className="text-purple-400">passar raiva</strong>.</span> },
+    { icon: Brain, text: <span>As # que <strong>Engajam de Verdade</strong>: O segredo pra não flopar e fazer o algoritmo <strong className="text-purple-400">trabalhar pra você</strong>.</span> },
+    { icon: Rocket, text: <span>Lista com as <strong>Página de Repost Certa</strong>: Os contatos que vão fazer seu vídeo <strong className="text-purple-400">rodar a internet</strong>.</span> },
+    { icon: Hand, text: <span>Tudo pelo <strong>Celular e de Graça</strong>: Esquece PC. É só o CapCut que tu já tem aí. <strong className="text-purple-400">Sem gastar 1 real</strong>.</span> },
 ];
 
 export default function Different() {
