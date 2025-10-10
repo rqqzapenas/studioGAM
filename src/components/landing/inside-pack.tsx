@@ -16,8 +16,8 @@ const images = [
 
 const Scroller = ({ images }: { images: typeof images }) => (
     <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-        <div className="flex min-w-full animate-scroll-loop items-center gap-6">
-            {[...images, ...images].map((image, index) => (
+        <div className="flex justify-center min-w-full items-center gap-6 overflow-x-auto pb-4">
+            {images.map((image, index) => (
                 <div key={`${image.id}-${index}`} className="flex-shrink-0 h-48 w-auto">
                     <Image
                         src={image.src}

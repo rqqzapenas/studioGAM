@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Star, CheckCircle } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const testimonials = [
   {
@@ -72,8 +71,8 @@ export default function Testimonials() {
           Depoimentos <span className="text-purple-600">Reais</span>
         </h2>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-            <div className="flex min-w-full animate-scroll-loop items-stretch gap-8">
-                {[...testimonials, ...testimonials].map((testimonial, index) => (
+            <div className="flex justify-center min-w-full items-stretch gap-8 overflow-x-auto pb-4">
+                {testimonials.map((testimonial, index) => (
                     <TestimonialCard key={`${testimonial.name}-${index}`} testimonial={testimonial} />
                 ))}
             </div>
