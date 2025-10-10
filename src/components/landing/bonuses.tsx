@@ -3,40 +3,40 @@ import Image from "next/image";
 
 const bonuses = [
     { 
-        title: "Acesso Vitalício e Atualizações",
-        description: "Seu pack nunca fica velho, sempre com novidade todo mês.",
+        title: "CapCut PRO Vitalício",
+        description: "Nunca mais paga mensalidade. Só isso já vale o dobro.",
         value: "Incalculável",
         image: "https://i.postimg.cc/zXW8q9W5/image.png",
-        imageHint: "update icon",
+        imageHint: "capcut logo",
         isMostValuable: true 
     },
     { 
-        title: "Comunidade Exclusiva no Telegram",
-        description: "Network, dicas e desafios que valem prêmios em dinheiro.",
-        value: "Vale R$97,00",
+        title: "Lista de Páginas de Grau pra Repost",
+        description: "Alcance imediato com quem já posta conteúdo de quebrada.",
+        value: "Vale R$47,00",
         image: "https://i.postimg.cc/V66d9b0q/image.png",
-        imageHint: "telegram logo"
-    },
-    { 
-        title: "Tutorial Completo em Vídeo",
-        description: "Do zero ao viral, mastigado pra você não ter dúvidas.",
-        value: "Vale R$67,00",
-        image: "https://i.postimg.cc/tCTJc0H1/image.png",
-        imageHint: "video tutorial icon"
-    },
-    { 
-        title: "Pack de Músicas Anti-Block",
-        description: "Funks e trapfunk liberados pra monetizar sem medo.",
-        value: "Vale R$47,00",
-        image: "https://i.postimg.cc/0jBNdYbf/image.png",
-        imageHint: "music icon"
-    },
-    { 
-        title: "Lista de Páginas de Repost",
-        description: "As páginas que realmente repostam e te dão palco.",
-        value: "Vale R$47,00",
-        image: "https://i.postimg.cc/13j2y76T/image.png",
         imageHint: "instagram logo"
+    },
+    { 
+        title: "Frases & Hashtags de Impacto",
+        description: "Textos prontos pra bater no algoritmo e ganhar alcance de graça.",
+        value: "Vale R$27,00",
+        image: "https://i.postimg.cc/tCTJc0H1/image.png",
+        imageHint: "text effects icon"
+    },
+    { 
+        title: "50 Figurinhas Exclusivas de Grau",
+        description: "Pra explodir os stories e colar com identidade visual de quebrada.",
+        value: "Bônus Exclusivo",
+        image: "https://i.postimg.cc/0jBNdYbf/image.png",
+        imageHint: "stickers icon"
+    },
+    { 
+        title: "Sorteio de Capacete Norisk",
+        description: "Todo mês, um comprador do pack leva um Norisk zerado na faixa.",
+        value: "Vale R$700,00",
+        image: "https://i.postimg.cc/13j2y76T/image.png",
+        imageHint: "helmet icon"
     },
 ];
 
@@ -62,9 +62,16 @@ const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
             </div>
         </div>
         <div className="mt-4 text-right">
-            <span className={`font-semibold text-sm ${bonus.isMostValuable ? 'text-yellow-400' : 'text-purple-300'}`}>
-                {bonus.value}
-            </span>
+            {bonus.value === "Incalculável" || bonus.value === "Bônus Exclusivo" ? (
+                 <span className={`font-semibold text-sm ${bonus.isMostValuable ? 'text-yellow-400' : 'text-purple-300'}`}>
+                    {bonus.value}
+                 </span>
+            ) : (
+                <span className="font-semibold text-sm">
+                    <span className="text-red-500 line-through mr-2">{bonus.value}</span>
+                    <span className="text-green-400 font-bold">GRÁTIS</span>
+                </span>
+            )}
         </div>
          {bonus.isMostValuable && (
             <div className="absolute top-2 left-2 bg-yellow-400 text-black px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform -rotate-12">
