@@ -137,7 +137,7 @@
   }
 
   .animate-scroll-loop {
-    animation: scroll-loop 40s linear infinite;
+    animation: scroll-loop 20s linear infinite;
   }
 
   @keyframes scroll-loop {
