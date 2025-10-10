@@ -6,7 +6,7 @@ const bonuses = [
         title: "CapCut PRO Vitalício",
         description: "Nunca mais paga mensalidade. Só isso já vale o dobro.",
         value: "Incalculável",
-        image: "https://i.postimg.cc/zXW8q9W5/image.png",
+        image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
         imageHint: "capcut logo",
         isMostValuable: true 
     },
@@ -28,8 +28,8 @@ const bonuses = [
         title: "50 Figurinhas Exclusivas de Grau",
         description: "Pra explodir os stories e colar com identidade visual de quebrada.",
         value: "Bônus Exclusivo",
-        image: "https://i.postimg.cc/0jBNdYbf/image.png",
-        imageHint: "stickers icon"
+        image: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png",
+        imageHint: "stickers collection"
     },
     { 
         title: "Sorteio de Capacete Norisk",
