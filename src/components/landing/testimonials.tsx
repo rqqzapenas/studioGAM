@@ -26,12 +26,6 @@ const testimonials = [
     image: "https://i.postimg.cc/ht8kD0vj/7-473x1024.png",
     avatar: PlaceHolderImages.find(img => img.id === 'testimonial-4')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
-  },
-  {
-    name: "Lucas Almeida",
-    image: "https://i.postimg.cc/fbbpZtPC/image.png",
-    avatar: "",
-    imageHint: "testimonial message screenshot"
   }
 ];
 

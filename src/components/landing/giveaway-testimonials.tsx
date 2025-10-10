@@ -17,6 +17,14 @@ const winners = [
     avatarId: "winner-2-avatar",
     testimonial: "Gente, surreal! Além de destravar minhas edições, fui sorteada e ganhei o capacete. Qualidade absurda. Obrigada pela oportunidade, super recomendo!",
     imageHint: "profile portrait"
+  },
+  {
+    id: "winner-3",
+    name: "Lucas Almeida - Belo Horizonte/MG",
+    avatarId: "testimonial-5",
+    testimonial: "Show! Chegou o capacete do sorteio. Valeu demais, rapaziada do Pack Viral! Confiança total.",
+    imageHint: "profile portrait",
+    helmetImage: "https://i.postimg.cc/fbbpZtPC/image.png"
   }
 ];
 
@@ -28,11 +36,22 @@ const Rating = () => (
   </div>
 );
 
-const WinnerCard = ({ winner }: { winner: typeof winners[0] }) => {
+const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
   const avatarImage = PlaceHolderImages.find(img => img.id === winner.avatarId);
 
   return (
     <div className="bg-gradient-to-br from-purple-900/40 to-black/60 rounded-xl p-6 shadow-lg border-2 border-purple-700/80 flex flex-col h-full transition-all hover:shadow-purple-500/40 hover:scale-[1.02] hover:border-purple-600">
+      {winner.helmetImage && (
+         <div className="relative w-full aspect-video mb-4 rounded-md overflow-hidden">
+            <Image
+                src={winner.helmetImage}
+                alt="Capacete ganho no sorteio"
+                fill
+                className="object-cover"
+                data-ai-hint="helmet motorcycle"
+            />
+        </div>
+      )}
       <div className="flex items-center gap-4 mb-4">
         {avatarImage && (
           <Image
@@ -65,7 +84,7 @@ export default function GiveawayTestimonials() {
         <h2 className="text-4xl font-black text-center mb-12 font-headline text-white uppercase tracking-wider">
           Quem já <span className="text-yellow-400">ganhou o capacete</span>
         </h2>
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {winners.map((winner) => (
             <WinnerCard key={winner.id} winner={winner} />
           ))}
