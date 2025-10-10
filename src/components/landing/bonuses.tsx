@@ -1,11 +1,13 @@
-import { Gift, Sparkles, Video, Music, BookOpen, Sticker } from "lucide-react";
+import { Gift, Sparkles, Video, Music, BookOpen, Sticker, ArrowDown } from "lucide-react";
 import Image from "next/image";
+import { Button } from "../ui/button";
+import Link from "next/link";
 
 const bonuses = [
     { 
         icon: Gift,
         title: "Sorteio do Capacete Norisk",
-        description: "Chance real de participar do sorteio e levar pra casa um capacete Norisk, com estilo e proteção de quem vive a liberdade sobre duas rodas.",
+        description: "Participe e concorra a um capacete Norisk zerado. Estilo e proteção garantidos.",
         value: "Vale R$700,00",
         image: "https://i.postimg.cc/13j2y76T/image.png",
         imageHint: "helmet icon"
@@ -13,7 +15,7 @@ const bonuses = [
     { 
         icon: Video,
         title: "CapCut PRO Vitalício",
-        description: "Acesso vitalício ao CapCut PRO pra editar seus vídeos com todos os efeitos e transições liberados — 100% patrocinado pela nossa equipe.",
+        description: "Acesso permanente ao CapCut PRO, com todos os recursos liberados. 100% por nossa conta.",
         value: "Vale R$497,00",
         image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
         imageHint: "capcut logo",
@@ -22,7 +24,7 @@ const bonuses = [
     { 
         icon: Music,
         title: "Pack com +120 Áudios Virais",
-        description: "Um pack exclusivo com mais de 120 músicas e sons que estão bombando pra usar nos seus vídeos e aumentar suas chances de viralizar rápido.",
+        description: "Mais de 120 músicas e sons em alta pra você usar sem medo e viralizar mais rápido.",
         value: "Vale R$297,00",
         image: "https://i.postimg.cc/V66d9b0q/image.png",
         imageHint: "audio waves icon"
@@ -30,7 +32,7 @@ const bonuses = [
     { 
         icon: BookOpen,
         title: "Manual da Moto até o Final do Ano",
-        description: "Um passo a passo simples e direto pra te ajudar a ter sua moto ainda esse ano, sem enrolação e sem precisar ganhar rios de dinheiro.",
+        description: "Um guia prático e direto para te ajudar a conquistar sua moto ainda este ano.",
         value: "Vale R$197,00",
         image: "https://i.postimg.cc/tCTJc0H1/image.png",
         imageHint: "motorcycle manual icon"
@@ -38,7 +40,7 @@ const bonuses = [
     { 
         icon: Sticker,
         title: "Pack Extra com +300 Figurinhas Virais de Grau",
-        description: "Um pack com mais de 300 figurinhas exclusivas pra deixar seus vídeos mais criativos, únicos e com muito mais chance de bombar nas redes.",
+        description: "Deixe seus vídeos mais criativos e únicos com 300 figurinhas exclusivas de grau.",
         value: "Vale R$197,00",
         image: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png",
         imageHint: "stickers collection"
@@ -95,6 +97,14 @@ export default function Bonuses() {
             {bonuses.map((bonus, index) => (
                 <BonusCard key={index} bonus={bonus} />
             ))}
+        </div>
+        <div className="text-center mt-12">
+            <p className="text-white text-xl font-bold mb-4">Acesso a tudo isso por um <span className="text-purple-400">preço único</span>.</p>
+            <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+                <Link href="#giveaway">
+                    QUERO MEU COMBO COMPLETO
+                </Link>
+            </Button>
         </div>
       </div>
     </section>
