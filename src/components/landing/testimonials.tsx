@@ -6,25 +6,21 @@ const testimonials = [
   {
     name: "@guilherme.grau",
     image: "https://i.postimg.cc/zGwszkvT/1-1-473x1024.png",
-    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-1')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "jsferraz",
     image: "https://i.postimg.cc/P5bgXMJ5/6-473x1024.png",
-    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-2')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "erickfabio",
     image: "https://i.postimg.cc/dVRbs930/8-473x1024.png",
-    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-3')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   },
   {
     name: "nelsonandrande",
     image: "https://i.postimg.cc/ht8kD0vj/7-473x1024.png",
-    avatar: PlaceHolderImages.find(img => img.id === 'testimonial-4')?.imageUrl || '',
     imageHint: "testimonial message screenshot"
   }
 ];
@@ -37,6 +33,13 @@ const Rating = () => (
   </div>
 );
 
+const VerifiedBadge = () => (
+  <div className="relative inline-block ml-2">
+    <CheckCircle className="w-5 h-5 text-white" fill="#3897f0" />
+  </div>
+);
+
+
 const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] }) => (
   <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 flex flex-col h-full w-[300px] sm:w-[350px] flex-shrink-0 transition-all hover:shadow-2xl hover:border-purple-300">
     <div className="relative w-full aspect-[9/16] mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
@@ -48,23 +51,10 @@ const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] 
         data-ai-hint={testimonial.imageHint}
       />
     </div>
-    <div className="mt-auto flex items-center gap-4 pt-4 border-t border-gray-200">
-      {testimonial.avatar && (
-        <Image
-            src={testimonial.avatar}
-            alt={testimonial.name}
-            width={56}
-            height={56}
-            className="w-14 h-14 rounded-full object-cover border-2 border-purple-400"
-            data-ai-hint="profile portrait"
-        />
-      )}
-      <div className="flex-grow">
+    <div className="mt-auto flex items-center justify-between gap-4 pt-4 border-t border-gray-200">
+      <div className="flex items-center">
         <div className="font-bold text-gray-900 text-lg">{testimonial.name}</div>
-        <div className="flex items-center gap-2 text-sm text-green-600 font-semibold">
-          <CheckCircle className="w-4 h-4" />
-          <span>Usuário Verificado</span>
-        </div>
+        <VerifiedBadge />
       </div>
       <div className="flex-shrink-0">
         <Rating />
