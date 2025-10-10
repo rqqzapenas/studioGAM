@@ -11,6 +11,11 @@ const FluidBackground = () => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
+        // Ensure canvas has a size before initializing WebGL
+        canvas.width = canvas.clientWidth;
+        canvas.height = canvas.clientHeight;
+
+
         const gl = canvas.getContext('webgl');
         if (!gl) {
             console.error("WebGL not supported");
@@ -850,12 +855,6 @@ const FluidBackground = () => {
                 pointer.prevTexcoordY = e.clientY;
             });
 
-            const onResize = () => {
-                canvas.width = canvas.clientWidth;
-                canvas.height = canvas.clientHeight;
-            };
-            window.addEventListener('resize', onResize);
-            onResize();
         }
 
         webGLFluid(canvas);

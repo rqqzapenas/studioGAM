@@ -33,11 +33,13 @@ export default function RootLayout({
         inter.variable,
         poppins.variable
       )}>
-        <FluidBackground />
-        <div className="relative z-10">
-          {children}
+        <div className="relative overflow-x-hidden">
+          <FluidBackground />
+          <div className="relative z-10">
+            {children}
+          </div>
+          <Toaster />
         </div>
-        <Toaster />
       </body>
     </html>
   );

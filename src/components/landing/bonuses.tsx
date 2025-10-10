@@ -1,4 +1,4 @@
-import { Gift, Sparkles, Video, Music, BookOpen, Sticker, ArrowDown } from "lucide-react";
+import { Gift, Video, Music, BookOpen, Sticker } from "lucide-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
 import Link from "next/link";
@@ -18,8 +18,7 @@ const bonuses = [
         description: "Acesso permanente ao CapCut PRO com todos os recursos.",
         value: "Vale R$497,00",
         image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
-        imageHint: "capcut logo",
-        isMostValuable: true 
+        imageHint: "capcut logo"
     },
     { 
         icon: Music,
@@ -48,16 +47,7 @@ const bonuses = [
 ];
 
 const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
-    <div className="relative bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] hover:shadow-purple-500/30">
-        {bonus.isMostValuable && (
-            <div className="absolute top-2 left-2 bg-yellow-400 text-black px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform -rotate-12">
-                <Sparkles className="w-3 h-3" />
-                MAIS VALIOSO
-            </div>
-        )}
-        <div className="absolute -top-3 -right-3">
-            <bonus.icon className="w-8 h-8 text-purple-400 -rotate-12" />
-        </div>
+    <div className="bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] hover:shadow-purple-500/30">
         <div className="flex items-center gap-5">
             <div className="flex-shrink-0 bg-black/50 rounded-lg p-2 border border-purple-600">
                 {bonus.video ? (
@@ -113,7 +103,7 @@ export default function Bonuses() {
         <div className="text-center mt-12">
             <p className="text-white text-xl font-bold mb-4">Acesso a tudo isso por um <span className="text-purple-400">preço único</span>.</p>
             <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
-                <Link href="#giveaway">
+                <Link href="#final-offer">
                     QUERO MEU COMBO COMPLETO
                 </Link>
             </Button>
