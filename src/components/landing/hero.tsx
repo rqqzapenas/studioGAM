@@ -15,17 +15,17 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-purple-900/60 z-0"></div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight font-headline text-gray-100" style={{ textShadow: '0 0 15px rgba(168, 85, 247, 0.5)' }}>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight font-headline text-gray-100" style={{ textShadow: '0 0 15px rgba(168, 85, 247, 0.5)' }}>
           Transforme seus vídeos de Grau em{' '}
           <span className="text-purple-400 relative inline-block">
             Virais de +12K views
           </span>{' '}
           em 24h
         </h1>
-        <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           Templates prontos, áudios sincronizados, frases, figurinhas e até lista de páginas pra te repostar.
         </p>
-        <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+        <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
           <Link href="#giveaway">QUERO LIBERAR MEU PACK AGORA</Link>
         </Button>
       </div>
