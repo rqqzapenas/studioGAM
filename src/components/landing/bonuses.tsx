@@ -1,49 +1,60 @@
-import { Gift, Sparkles } from "lucide-react";
+import { Gift, Sparkles, Video, Music, BookOpen, Sticker } from "lucide-react";
 import Image from "next/image";
 
 const bonuses = [
     { 
+        icon: Gift,
+        title: "Sorteio do Capacete Norisk",
+        description: "Chance real de participar do sorteio e levar pra casa um capacete Norisk, com estilo e proteção de quem vive a liberdade sobre duas rodas.",
+        value: "Vale R$700,00",
+        image: "https://i.postimg.cc/13j2y76T/image.png",
+        imageHint: "helmet icon"
+    },
+    { 
+        icon: Video,
         title: "CapCut PRO Vitalício",
-        description: "Nunca mais paga mensalidade. Só isso já vale o dobro.",
-        value: "Incalculável",
+        description: "Acesso vitalício ao CapCut PRO pra editar seus vídeos com todos os efeitos e transições liberados — 100% patrocinado pela nossa equipe.",
+        value: "Vale R$497,00",
         image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
         imageHint: "capcut logo",
         isMostValuable: true 
     },
     { 
-        title: "Lista de Páginas de Grau pra Repost",
-        description: "Alcance imediato com quem já posta conteúdo de quebrada.",
-        value: "Vale R$47,00",
+        icon: Music,
+        title: "Pack com +120 Áudios Virais",
+        description: "Um pack exclusivo com mais de 120 músicas e sons que estão bombando pra usar nos seus vídeos e aumentar suas chances de viralizar rápido.",
+        value: "Vale R$297,00",
         image: "https://i.postimg.cc/V66d9b0q/image.png",
-        imageHint: "instagram logo"
+        imageHint: "audio waves icon"
     },
     { 
-        title: "Frases & Hashtags de Impacto",
-        description: "Textos prontos pra bater no algoritmo e ganhar alcance de graça.",
-        value: "Vale R$27,00",
+        icon: BookOpen,
+        title: "Manual da Moto até o Final do Ano",
+        description: "Um passo a passo simples e direto pra te ajudar a ter sua moto ainda esse ano, sem enrolação e sem precisar ganhar rios de dinheiro.",
+        value: "Vale R$197,00",
         image: "https://i.postimg.cc/tCTJc0H1/image.png",
-        imageHint: "text effects icon"
+        imageHint: "motorcycle manual icon"
     },
     { 
-        title: "50 Figurinhas Exclusivas de Grau",
-        description: "Pra explodir os stories e colar com identidade visual de quebrada.",
-        value: "Bônus Exclusivo",
+        icon: Sticker,
+        title: "Pack Extra com +300 Figurinhas Virais de Grau",
+        description: "Um pack com mais de 300 figurinhas exclusivas pra deixar seus vídeos mais criativos, únicos e com muito mais chance de bombar nas redes.",
+        value: "Vale R$197,00",
         image: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png",
         imageHint: "stickers collection"
-    },
-    { 
-        title: "Sorteio de Capacete Norisk",
-        description: "Todo mês, um comprador do pack leva um Norisk zerado na faixa.",
-        value: "Vale R$700,00",
-        image: "https://i.postimg.cc/13j2y76T/image.png",
-        imageHint: "helmet icon"
     },
 ];
 
 const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
     <div className="relative bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] hover:shadow-purple-500/30">
+        {bonus.isMostValuable && (
+            <div className="absolute top-2 left-2 bg-yellow-400 text-black px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform -rotate-12">
+                <Sparkles className="w-3 h-3" />
+                MAIS VALIOSO
+            </div>
+        )}
         <div className="absolute -top-3 -right-3">
-            <Gift className="w-8 h-8 text-purple-400 -rotate-12" />
+            <bonus.icon className="w-8 h-8 text-purple-400 -rotate-12" />
         </div>
         <div className="flex items-center gap-5">
             <div className="flex-shrink-0 bg-black/50 rounded-lg p-2 border border-purple-600">
@@ -62,23 +73,11 @@ const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
             </div>
         </div>
         <div className="mt-4 text-right">
-            {bonus.value === "Incalculável" || bonus.value === "Bônus Exclusivo" ? (
-                 <span className={`font-semibold text-sm ${bonus.isMostValuable ? 'text-yellow-400' : 'text-purple-300'}`}>
-                    {bonus.value}
-                 </span>
-            ) : (
-                <span className="font-semibold text-sm">
-                    <span className="text-red-500 line-through mr-2">{bonus.value}</span>
-                    <span className="text-green-400 font-bold">GRÁTIS</span>
-                </span>
-            )}
+            <span className="font-semibold text-sm">
+                <span className="text-red-500 line-through mr-2">{bonus.value}</span>
+                <span className="text-green-400 font-bold">GRÁTIS</span>
+            </span>
         </div>
-         {bonus.isMostValuable && (
-            <div className="absolute top-2 left-2 bg-yellow-400 text-black px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform -rotate-12">
-                <Sparkles className="w-3 h-3" />
-                MAIS VALIOSO
-            </div>
-        )}
     </div>
 );
 
