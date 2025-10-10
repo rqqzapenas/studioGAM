@@ -42,7 +42,7 @@ const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
   return (
     <div className="bg-gradient-to-br from-purple-900/40 to-black/60 rounded-xl p-6 shadow-lg border-2 border-purple-700/80 flex flex-col h-full transition-all hover:shadow-purple-500/40 hover:scale-[1.02] hover:border-purple-600">
       {winner.helmetImage && (
-         <div className="relative w-full aspect-video mb-4 rounded-md overflow-hidden">
+         <div className="relative w-full aspect-video mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
             <Image
                 src={winner.helmetImage}
                 alt="Capacete ganho no sorteio"

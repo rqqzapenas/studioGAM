@@ -39,7 +39,7 @@ const Rating = () => (
 
 const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] }) => (
   <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 flex flex-col h-full w-[300px] sm:w-[350px] flex-shrink-0 transition-all hover:shadow-2xl hover:border-purple-300">
-    <div className="relative w-full aspect-[9/16] mb-4 rounded-md overflow-hidden">
+    <div className="relative w-full aspect-[9/16] mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
       <Image
         src={testimonial.image}
         alt={`Depoimento de ${testimonial.name}`}

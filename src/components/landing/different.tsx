@@ -1,4 +1,5 @@
 import { Smartphone, Music, Scissors, Brain, Rocket, Hand, ArrowDown } from "lucide-react";
+import Image from "next/image";
 
 const points = [
     { icon: Scissors, text: <span>+200 <strong>Templates na Mão</strong>: É só colar o vídeo e já era. Os efeito de zoom e os corte que deixam o vídeo <strong className="text-purple-400">chave</strong> tão tudo pronto.</span> },
@@ -24,6 +25,16 @@ export default function Different() {
             <p className="text-center text-lg mt-4 text-white/70 max-w-2xl mx-auto">
                 Tudo já vem pronto. Você só cola, posta e viraliza. Mesmo se só tiver o CapCut gratuito no celular.
             </p>
+            <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
+                <Image
+                    src="https://i.postimg.cc/hPW4bQsZ/image.png"
+                    alt="Demonstração do Pack Viral 244"
+                    width={800}
+                    height={450}
+                    className="w-full h-auto"
+                    data-ai-hint="video editing demonstration"
+                />
+            </div>
             <div className="grid md:grid-cols-2 gap-6 mt-12">
                 {points.map((point, index) => (
                     <div key={index} className="flex items-start gap-4 p-5 rounded-lg bg-gradient-to-br from-purple-900/20 to-black/30 border border-purple-800/50 backdrop-blur-sm transition-all hover:border-purple-600 hover:bg-purple-900/40">
