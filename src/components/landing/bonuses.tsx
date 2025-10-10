@@ -1,39 +1,94 @@
 import { Gift, Sparkles } from "lucide-react";
+import Image from "next/image";
 
 const bonuses = [
-    { text: "Acesso Vitalício com Atualizações Mensais: Seu pack nunca fica velho, sempre com novidade.", isMostValuable: true },
-    { text: "Comunidade Exclusiva no Telegram: Network, dicas e desafios que valem prêmios.", isMostValuable: false },
-    { text: "Tutorial Completo em Vídeo: Do zero ao viral, mastigado pra você.", isMostValuable: false },
-    { text: "Pack de Músicas Bônus Anti-Block: Funks e trapfunk liberados pra monetizar sem medo.", isMostValuable: false },
-    { text: "Lista Secreta de Páginas de Repost: As páginas que realmente repostam e te dão palco.", isMostValuable: false },
+    { 
+        title: "Acesso Vitalício e Atualizações",
+        description: "Seu pack nunca fica velho, sempre com novidade todo mês.",
+        value: "Incalculável",
+        image: "https://i.postimg.cc/zXW8q9W5/image.png",
+        imageHint: "update icon",
+        isMostValuable: true 
+    },
+    { 
+        title: "Comunidade Exclusiva no Telegram",
+        description: "Network, dicas e desafios que valem prêmios em dinheiro.",
+        value: "Vale R$97,00",
+        image: "https://i.postimg.cc/V66d9b0q/image.png",
+        imageHint: "telegram logo"
+    },
+    { 
+        title: "Tutorial Completo em Vídeo",
+        description: "Do zero ao viral, mastigado pra você não ter dúvidas.",
+        value: "Vale R$67,00",
+        image: "https://i.postimg.cc/tCTJc0H1/image.png",
+        imageHint: "video tutorial icon"
+    },
+    { 
+        title: "Pack de Músicas Anti-Block",
+        description: "Funks e trapfunk liberados pra monetizar sem medo.",
+        value: "Vale R$47,00",
+        image: "https://i.postimg.cc/0jBNdYbf/image.png",
+        imageHint: "music icon"
+    },
+    { 
+        title: "Lista de Páginas de Repost",
+        description: "As páginas que realmente repostam e te dão palco.",
+        value: "Vale R$47,00",
+        image: "https://i.postimg.cc/13j2y76T/image.png",
+        imageHint: "instagram logo"
+    },
 ];
+
+const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
+    <div className="relative bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] hover:shadow-purple-500/30">
+        <div className="absolute -top-3 -right-3">
+            <Gift className="w-8 h-8 text-purple-400 -rotate-12" />
+        </div>
+        <div className="flex items-center gap-5">
+            <div className="flex-shrink-0 bg-black/50 rounded-lg p-2 border border-purple-600">
+                <Image 
+                    src={bonus.image}
+                    alt={bonus.title}
+                    width={56}
+                    height={56}
+                    className="w-14 h-14 object-contain"
+                    data-ai-hint={bonus.imageHint}
+                />
+            </div>
+            <div>
+                <h3 className="font-bold text-white text-lg uppercase">{bonus.title}</h3>
+                <p className="text-sm text-gray-300 mt-1">{bonus.description}</p>
+            </div>
+        </div>
+        <div className="mt-4 text-right">
+            <span className={`font-semibold text-sm ${bonus.isMostValuable ? 'text-yellow-400' : 'text-purple-300'}`}>
+                {bonus.value}
+            </span>
+        </div>
+         {bonus.isMostValuable && (
+            <div className="absolute top-2 left-2 bg-yellow-400 text-black px-2 py-0.5 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform -rotate-12">
+                <Sparkles className="w-3 h-3" />
+                MAIS VALIOSO
+            </div>
+        )}
+    </div>
+);
 
 export default function Bonuses() {
   return (
     <section className="py-20 px-4 bg-gray-900/50 section-transition-bottom">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-purple-600 text-white text-center py-4 rounded-t-2xl font-black text-3xl font-headline shadow-[0_0_20px_rgba(168,85,247,0.7)] uppercase tracking-widest">
-          Bônus Exclusivos (hoje)
+        <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-black text-center font-headline uppercase tracking-wider">
+                <span className="text-white">Bônus Exclusivos</span> <span className="text-purple-400">(Hoje)</span>
+            </h2>
+            <p className="text-lg text-purple-300 mt-2">Ao garantir seu acesso hoje, você leva tudo isso de graça.</p>
         </div>
-        <div className="bg-gradient-to-br from-purple-900/90 via-purple-800/80 to-black/90 p-8 md:p-12 rounded-b-2xl border-2 border-purple-500 backdrop-blur-md">
-          <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
             {bonuses.map((bonus, index) => (
-                <div key={index} className="flex items-start gap-4 relative">
-                    <div className="flex-shrink-0 bg-black/50 rounded-full p-2 border border-purple-400 mt-1">
-                        <Gift className="w-6 h-6 text-purple-300" />
-                    </div>
-                    <div>
-                        <p className="text-lg text-gray-200 leading-relaxed"><span className="font-bold text-white">BÔNUS #{index + 1}:</span> {bonus.text}</p>
-                    </div>
-                    {bonus.isMostValuable && (
-                      <div className="absolute -top-3 -right-3 bg-yellow-400 text-black px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg transform rotate-12">
-                        <Sparkles className="w-4 h-4" />
-                        MAIS VALIOSO
-                      </div>
-                    )}
-                </div>
+                <BonusCard key={index} bonus={bonus} />
             ))}
-          </div>
         </div>
       </div>
     </section>

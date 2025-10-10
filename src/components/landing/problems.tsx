@@ -1,12 +1,12 @@
-import { TrendingDown, Hourglass, Video, Lightbulb, Clapperboard } from 'lucide-react';
+import { ThumbsDown, Construction, Flame, Puzzle, Unplug } from 'lucide-react';
 import Image from 'next/image';
 
 const problemsList = [
-  { icon: TrendingDown, text: 'Postar vídeo de grau foda e flopar com 300 views' },
-  { icon: Hourglass, text: 'Ficar horas editando e o resultado continuar amador' },
-  { icon: Video, text: 'Ver vídeo de gente aleatória bombar com metade do esforço' },
-  { icon: Lightbulb, text: 'Sentir que tá faltando “algo” no seu vídeo' },
-  { icon: Clapperboard, text: 'Achar que o CapCut não entrega tudo que você quer' },
+  { icon: ThumbsDown, text: 'Postar vídeo de grau foda e flopar com 300 views' },
+  { icon: Construction, text: 'Ficar horas editando e o resultado continuar amador' },
+  { icon: Flame, text: 'Ver vídeo de gente aleatória bombar com metade do esforço' },
+  { icon: Puzzle, text: 'Sentir que tá faltando “algo” no seu vídeo' },
+  { icon: Unplug, text: 'Achar que o CapCut não entrega tudo que você quer' },
 ];
 
 export default function Problems() {
