@@ -29,6 +29,18 @@
       "description": "Testimonial user avatar for Lucas Almeida",
       "imageUrl": "https://picsum.photos/seed/lucas-almeida/56/56",
       "imageHint": "profile portrait"
+    },
+    {
+      "id": "winner-1-avatar",
+      "description": "Giveaway winner avatar for Lucas M.",
+      "imageUrl": "https://i.imgur.com/iL5QgdI.jpg",
+      "imageHint": "profile portrait"
+    },
+    {
+      "id": "winner-2-avatar",
+      "description": "Giveaway winner avatar for Jéssica S.",
+      "imageUrl": "https://i.imgur.com/CtCs9KT.jpg",
+      "imageHint": "profile portrait"
     }
   ]
 }

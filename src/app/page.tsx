@@ -14,6 +14,7 @@ import Giveaway from "@/components/landing/giveaway";
 import WhatYouGet from "@/components/landing/what-you-get";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import GiveawayTestimonials from "@/components/landing/giveaway-testimonials";
 
 export default function Home() {
   return (
@@ -38,6 +39,7 @@ export default function Home() {
         <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
       </div>
       <Giveaway />
+      <GiveawayTestimonials />
       <Testimonials />
       <Guarantee />
       <div className="text-white text-center font-bold text-2xl pt-16 pb-8 max-w-2xl mx-auto flex flex-col items-center gap-2">
