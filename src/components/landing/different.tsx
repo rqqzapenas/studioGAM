@@ -13,7 +13,7 @@ const points = [
 export default function Different() {
   return (
     <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="mx-auto">
             <div className="text-center text-xl font-bold text-white mt-10 flex flex-col items-center gap-2 mb-8">
               <span>Se você se identificou com isso, então se prepara <span className="text-purple-400">porque</span>…</span>
               <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />

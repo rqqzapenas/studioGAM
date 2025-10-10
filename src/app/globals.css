@@ -64,11 +64,25 @@
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
   body {
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  /* This rule creates a container that prevents content from overflowing horizontally */
+  .main-content {
+      @apply w-full max-w-full overflow-x-hidden;
+  }
+
+  /* This ensures all direct children of sections are centered, solving alignment issues */
+  .main-content > section > div {
+      @apply mx-auto;
+  }
+}
+
 @layer utilities {
   .animated-gradient {
     background: linear-gradient(-45deg, #0d011c, #2c0b4d, #1a0a2e, #000000);
@@ -138,6 +152,6 @@
 }
 
 html, body {
-  overflow-x: hidden;
   width: 100%;
+  overflow-x: hidden;
 }
