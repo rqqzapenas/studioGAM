@@ -136,3 +136,51 @@
       z-index: 5;
   }
 }
+
+/* Garante centralização e padding de respiro em mobile */
+.container, .section, .hero, .block, .wrapper {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Corrige alinhamento do texto */
+h1, h2, h3, p {
+  text-align: center;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Botões centralizados e sem vazar */
+button, .btn, a.button {
+  display: block;
+  width: 100%;
+  max-width: 90%;
+  margin: 1rem auto;
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: center;
+  white-space: normal;
+}
+
+/* Garante que nenhum elemento fique colado nas bordas */
+body {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 auto;
+  max-width: 100vw;
+  overflow-x: hidden !important;
+}
+
+/* Ajuste pra garantir que não vá scrollar lateral nunca mais */
+* {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
