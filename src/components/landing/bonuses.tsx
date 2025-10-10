@@ -15,7 +15,7 @@ const bonuses = [
     { 
         icon: Video,
         title: "CapCut PRO Vitalício",
-        description: "Acesso permanente ao CapCut PRO com todos os recursos.",
+        description: "Acesso vitalício ao CapCut PRO com todos os recursos.",
         value: "Vale R$497,00",
         image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
         imageHint: "capcut logo"
@@ -39,7 +39,7 @@ const bonuses = [
     { 
         icon: Sticker,
         title: "Pack Extra com +300 Figurinhas Virais de Grau",
-        description: "Deixe seus vídeos mais criativos e únicos com figurinhas exclusivas.",
+        description: "Deixe seus vídeos mais criativos e únicos com figurinhas.",
         value: "Vale R$197,00",
         image: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png",
         imageHint: "stickers collection"
@@ -47,7 +47,10 @@ const bonuses = [
 ];
 
 const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
-    <div className="bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] hover:shadow-purple-500/30">
+    <div className="relative bg-gradient-to-br from-purple-900/50 via-purple-800/40 to-black/50 p-6 rounded-2xl border-2 border-purple-700/80 backdrop-blur-md transition-all hover:border-purple-500 hover:scale-[1.03] shadow-[0_0_20px_rgba(168,85,247,0.2)] hover:shadow-purple-500/40">
+        <div className="absolute -top-3 -right-3 transform rotate-12">
+            <Gift className="w-8 h-8 text-yellow-300" />
+        </div>
         <div className="flex items-center gap-5">
             <div className="flex-shrink-0 bg-black/50 rounded-lg p-2 border border-purple-600">
                 {bonus.video ? (
