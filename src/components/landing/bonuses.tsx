@@ -7,15 +7,15 @@ const bonuses = [
     { 
         icon: Gift,
         title: "Sorteio do Capacete Norisk",
-        description: "Participe e concorra a um capacete Norisk zerado. Estilo e proteção garantidos.",
+        description: "Participe e concorra a um capacete Norisk zerado.",
         value: "Vale R$700,00",
-        image: "https://i.postimg.cc/13j2y76T/image.png",
+        video: "/video_03.mp4",
         imageHint: "helmet icon"
     },
     { 
         icon: Video,
         title: "CapCut PRO Vitalício",
-        description: "Acesso permanente ao CapCut PRO, com todos os recursos liberados. 100% por nossa conta.",
+        description: "Acesso permanente ao CapCut PRO com todos os recursos.",
         value: "Vale R$497,00",
         image: "https://i.postimg.cc/8CQPwJTw/imgi-6-capcut-icon.webp",
         imageHint: "capcut logo",
@@ -24,7 +24,7 @@ const bonuses = [
     { 
         icon: Music,
         title: "Pack com +120 Áudios Virais",
-        description: "Mais de 120 músicas e sons em alta pra você usar sem medo e viralizar mais rápido.",
+        description: "Mais de 120 músicas e sons em alta pra usar sem medo.",
         value: "Vale R$297,00",
         image: "https://i.postimg.cc/V66d9b0q/image.png",
         imageHint: "audio waves icon"
@@ -32,7 +32,7 @@ const bonuses = [
     { 
         icon: BookOpen,
         title: "Manual da Moto até o Final do Ano",
-        description: "Um guia prático e direto para te ajudar a conquistar sua moto ainda este ano.",
+        description: "Um guia prático para te ajudar a conquistar sua moto.",
         value: "Vale R$197,00",
         image: "https://i.postimg.cc/tCTJc0H1/image.png",
         imageHint: "motorcycle manual icon"
@@ -40,7 +40,7 @@ const bonuses = [
     { 
         icon: Sticker,
         title: "Pack Extra com +300 Figurinhas Virais de Grau",
-        description: "Deixe seus vídeos mais criativos e únicos com 300 figurinhas exclusivas de grau.",
+        description: "Deixe seus vídeos mais criativos e únicos com figurinhas exclusivas.",
         value: "Vale R$197,00",
         image: "https://i.postimg.cc/8khd7r1R/figurinhas-1024x928.png",
         imageHint: "stickers collection"
@@ -60,14 +60,26 @@ const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
         </div>
         <div className="flex items-center gap-5">
             <div className="flex-shrink-0 bg-black/50 rounded-lg p-2 border border-purple-600">
-                <Image 
-                    src={bonus.image}
-                    alt={bonus.title}
-                    width={56}
-                    height={56}
-                    className="w-14 h-14 object-contain"
-                    data-ai-hint={bonus.imageHint}
-                />
+                {bonus.video ? (
+                    <video
+                        src={bonus.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-14 h-14 object-cover"
+                        data-ai-hint={bonus.imageHint}
+                    />
+                ) : (
+                    <Image 
+                        src={bonus.image}
+                        alt={bonus.title}
+                        width={56}
+                        height={56}
+                        className="w-14 h-14 object-contain"
+                        data-ai-hint={bonus.imageHint}
+                    />
+                )}
             </div>
             <div>
                 <h3 className="font-bold text-white text-lg uppercase">{bonus.title}</h3>
