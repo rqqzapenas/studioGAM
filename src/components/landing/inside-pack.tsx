@@ -4,6 +4,9 @@ import { Button } from "../ui/button";
 import { Gift } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
 
 const images = [
     { id: "pack-1", src: "https://i.postimg.cc/NF7RSZJ9/celular-figurinhas-774x1024.png", alt: "Figurinhas aplicadas em um celular", hint: "stickers on phone" },
@@ -14,35 +17,44 @@ const images = [
     { id: "pack-6", src: "https://i.postimg.cc/fyjYp123/imgi-20-5906ea17-87a3-4646-a34d-9bf916bae836.png", alt: "Outra visualização de templates", hint: "templates preview" }
 ];
 
-const Scroller = ({ images }: { images: typeof images }) => (
-    <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-        <div className="flex justify-center items-center gap-6 overflow-x-auto pb-4">
-            {images.map((image, index) => (
-                <div key={`${image.id}-${index}`} className="flex-shrink-0 h-48 w-auto">
-                    <Image
-                        src={image.src}
-                        alt={image.alt}
-                        width={200}
-                        height={192}
-                        className="h-full w-auto object-contain bg-transparent"
-                        data-ai-hint={image.hint}
-                    />
-                </div>
-            ))}
-        </div>
-    </div>
-);
-
 
 export default function InsidePack() {
+    const plugin = React.useRef(
+        Autoplay({ delay: 2000, stopOnInteraction: true })
+    );
+
     return (
-        <section className="py-16 px-4">
+        <section className="py-16 px-4 overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline">
                     <span className="text-purple-400">VEJA O PACK</span> <span className="text-gray-100">POR DENTRO</span>
                 </h2>
 
-                <Scroller images={images} />
+                <Carousel
+                    opts={{
+                        align: "start",
+                        loop: true,
+                    }}
+                    plugins={[plugin.current]}
+                    className="w-full"
+                >
+                    <CarouselContent className="-ml-4">
+                        {images.map((image, index) => (
+                            <CarouselItem key={`${image.id}-${index}`} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+                                <div className="p-1 h-full flex items-center justify-center">
+                                    <Image
+                                        src={image.src}
+                                        alt={image.alt}
+                                        width={200}
+                                        height={192}
+                                        className="h-48 w-auto object-contain bg-transparent"
+                                        data-ai-hint={image.hint}
+                                    />
+                                </div>
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                </Carousel>
                 
                 <div className="text-center mt-12">
                     <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">

@@ -1,6 +1,9 @@
 'use client';
 import Image from "next/image";
 import { Star, Trophy } from "lucide-react";
+import React from "react";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const winners = [
@@ -78,17 +81,34 @@ const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
 }
 
 export default function GiveawayTestimonials() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true })
+  );
+
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-black text-center mb-12 font-headline text-white uppercase tracking-wider">
           Quem já <span className="text-yellow-400">ganhou o capacete</span>
         </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {winners.map((winner) => (
-            <WinnerCard key={winner.id} winner={winner} />
-          ))}
-        </div>
+         <Carousel 
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            plugins={[plugin.current]}
+            className="w-full"
+          >
+          <CarouselContent className="-ml-4">
+              {winners.map((winner, index) => (
+                <CarouselItem key={winner.id} className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <WinnerCard winner={winner} />
+                  </div>
+                </CarouselItem>
+              ))}
+          </CarouselContent>
+        </Carousel>
       </div>
     </section>
   );
