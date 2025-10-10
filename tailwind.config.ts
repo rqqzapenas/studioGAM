@@ -114,6 +114,7 @@ export default {
   },
   plugins: [
     require('tailwindcss-animate'),
+    require("embla-carousel-autoplay"),
     addVariablesForColors,
     function ({matchUtilities, theme}: any) {
       matchUtilities(

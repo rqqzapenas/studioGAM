@@ -6,12 +6,12 @@ export default function FinalOffer() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl md:text-6xl font-black text-white mb-2 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
-        <p className="text-white font-bold text-lg mb-2">⚡ Oferta válida para as <span className="text-purple-400">próximas 47 vagas</span> disponíveis.</p>
+        <h2 className="text-3xl md:text-6xl font-black text-white mb-2 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
+        <p className="text-white font-bold text-base md:text-lg mb-2">⚡ Oferta válida para as <span className="text-purple-400">próximas 47 vagas</span> disponíveis.</p>
         <CountdownTimer />
         <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
             {/* Plano Básico */}
-            <div className="border-2 border-purple-800/80 rounded-2xl p-6 md:p-8 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-purple-700">
+            <div className="border-2 border-purple-800/80 rounded-2xl p-6 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-purple-700">
                 <h3 className="text-xl md:text-2xl font-bold mb-4">Plano Básico</h3>
                 <div className="text-3xl md:text-4xl font-black text-gray-500 mb-4">
                     R$17<span className="text-xl md:text-2xl">,90</span>
@@ -38,7 +38,7 @@ export default function FinalOffer() {
             </div>
 
             {/* Plano Completo */}
-            <div className="border-2 border-purple-500 rounded-2xl p-6 md:p-8 flex flex-col bg-gradient-to-br from-purple-900/50 to-purple-800/40 backdrop-blur-md relative shadow-[0_0_35px_rgba(168,85,247,0.6)]">
+            <div className="border-2 border-purple-500 rounded-2xl p-6 flex flex-col bg-gradient-to-br from-purple-900/50 to-purple-800/40 backdrop-blur-md relative shadow-[0_0_35px_rgba(168,85,247,0.6)]">
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-purple-500 text-white px-4 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
                     <Star className="w-4 h-4" />
                     RECOMENDADO

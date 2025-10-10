@@ -1,5 +1,10 @@
+"use client"
 import Image from "next/image";
 import { Star, CheckCircle } from "lucide-react";
+import React from "react";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
 
 const testimonials = [
   {
@@ -40,7 +45,7 @@ const VerifiedBadge = () => (
 
 
 const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] }) => (
-  <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 flex flex-col h-full w-[300px] sm:w-[350px] flex-shrink-0 transition-all hover:shadow-2xl hover:border-purple-300">
+  <div className="bg-white rounded-xl p-6 shadow-lg border border-gray-200 flex flex-col h-full w-full flex-shrink-0 transition-all hover:shadow-2xl hover:border-purple-300">
     <div className="relative w-full aspect-[9/16] mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
       <Image
         src={testimonial.image}
@@ -64,19 +69,34 @@ const TestimonialCard = ({ testimonial }: { testimonial: typeof testimonials[0] 
 
 
 export default function Testimonials() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true })
+  );
+
   return (
     <section className="py-20 bg-gray-100 section-transition-top overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-black text-center mb-12 font-headline text-gray-900 uppercase tracking-wider px-4">
           Depoimentos <span className="text-purple-600">Reais</span>
         </h2>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
-            <div className="flex justify-center min-w-full items-stretch gap-8 overflow-x-auto pb-4">
-                {testimonials.map((testimonial, index) => (
-                    <TestimonialCard key={`${testimonial.name}-${index}`} testimonial={testimonial} />
-                ))}
-            </div>
-        </div>
+        <Carousel 
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            plugins={[plugin.current]}
+            className="w-full"
+          >
+          <CarouselContent className="-ml-4">
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem key={`${testimonial.name}-${index}`} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <div className="p-1 h-full">
+                    <TestimonialCard testimonial={testimonial} />
+                  </div>
+                </CarouselItem>
+              ))}
+          </CarouselContent>
+        </Carousel>
       </div>
     </section>
   );

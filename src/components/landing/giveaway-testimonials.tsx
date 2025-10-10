@@ -64,11 +64,11 @@ const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
           />
         )}
         <div>
-          <div className="font-bold text-white text-lg">{winner.name}</div>
+          <div className="font-bold text-white text-base md:text-lg">{winner.name}</div>
           <Rating />
         </div>
       </div>
-      <p className="text-purple-200 flex-grow italic">"{winner.testimonial}"</p>
+      <p className="text-purple-200 flex-grow italic text-sm md:text-base">"{winner.testimonial}"</p>
       <div className="mt-4 pt-4 border-t border-purple-800 flex items-center gap-2 text-sm text-yellow-400/90 font-semibold">
         <Trophy className="w-5 h-5" />
         <span>Ganhador(a) do Sorteio</span>
@@ -81,7 +81,7 @@ export default function GiveawayTestimonials() {
   return (
     <section className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-black text-center mb-12 font-headline text-white uppercase tracking-wider">
+        <h2 className="text-3xl md:text-4xl font-black text-center mb-12 font-headline text-white uppercase tracking-wider">
           Quem já <span className="text-yellow-400">ganhou o capacete</span>
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

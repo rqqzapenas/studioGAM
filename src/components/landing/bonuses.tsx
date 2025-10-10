@@ -105,7 +105,7 @@ export default function Bonuses() {
             </h2>
             <p className="text-lg text-purple-300 mt-2">Ao garantir seu acesso hoje, você leva tudo isso de graça.</p>
         </div>
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {bonuses.map((bonus, index) => (
                 <BonusCard key={index} bonus={bonus} />
             ))}

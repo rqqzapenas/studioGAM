@@ -43,11 +43,11 @@ import { HelpCircle } from "lucide-react";
           <Accordion type="single" collapsible className="w-full space-y-4">
               {faqs.map((faq, index) => (
                   <AccordionItem key={index} value={`item-${index}`} className="bg-white border border-gray-200 rounded-lg shadow-sm transition-all hover:shadow-md">
-                      <AccordionTrigger className="text-lg md:text-xl text-left font-bold text-gray-800 hover:no-underline px-6 py-4 flex items-center gap-4">
+                      <AccordionTrigger className="text-lg text-left font-bold text-gray-800 hover:no-underline px-4 sm:px-6 py-4 flex items-center gap-4">
                           <HelpCircle className="w-6 h-6 text-purple-600 flex-shrink-0"/>
                           <span className="flex-1">{faq.question}</span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-gray-600 text-base leading-relaxed px-6">
+                      <AccordionContent className="text-gray-600 text-base leading-relaxed px-4 sm:px-6">
                           {faq.answer}
                       </AccordionContent>
                   </AccordionItem>
