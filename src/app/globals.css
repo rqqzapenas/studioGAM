@@ -115,6 +115,29 @@
       transform: translateY(-50%);
     }
   }
+
+  .scroll-loop-horizontal {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    display: flex;
+    -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  }
+
+  .scroll-content-horizontal {
+    display: flex;
+    animation: scroll-horizontal 40s linear infinite;
+  }
+
+  @keyframes scroll-horizontal {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 
@@ -190,3 +213,4 @@ html, body {
   width: 100%;
   overflow-x: hidden;
 }
+
