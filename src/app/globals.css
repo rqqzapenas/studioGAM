@@ -132,15 +132,15 @@
 
   .scroll-content-horizontal-fast {
     display: flex;
-    animation: scroll-horizontal 15s linear infinite;
+    animation: scroll-horizontal 10s linear infinite;
   }
 
   @keyframes scroll-horizontal {
     from {
-      transform: translateX(-50%);
+      transform: translateX(0);
     }
     to {
-      transform: translateX(0);
+      transform: translateX(-50%);
     }
   }
 }
@@ -222,3 +222,4 @@ html, body {
 * {
   box-sizing: border-box;
 }
+

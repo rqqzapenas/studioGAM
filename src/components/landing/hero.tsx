@@ -16,7 +16,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight font-headline uppercase text-gray-100" style={{ textShadow: '0 0 15px rgba(168, 85, 247, 0.5)' }}>
-          Viralize seu vídeo em menos de <span className="text-purple-400">24 Horas</span>
+          <span className="text-purple-400">Viralize</span> seu vídeo em menos de <span className="text-white">24 Horas</span>
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           O método <strong className="font-bold text-purple-400">"copia e cola"</strong> para bater <strong className="font-bold text-purple-400">+24K de views</strong> com templates e áudios que já fizeram outros perfis de grau <strong className="font-bold text-purple-400">explodirem</strong>.
