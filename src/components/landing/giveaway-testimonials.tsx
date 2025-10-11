@@ -9,31 +9,31 @@ const winners = [
   {
     id: "winner-1",
     name: "LK do Grau - SP",
-    testimonial: "Na moral, achei que era caô... mas o capacete chegou MESMO! Bagulho é sério. O pack já tinha destravado meus edit, agora com esse Norisk, esquece! Chave demais, vlw!",
+    testimonial: "Chegou memo, família, sem caô! Achei que era só papo, mas o capacete tá na mão. O pack já tinha dado a letra nos meus vídeos, agora com o Norisk novo, a gente decola. Esquece!",
     helmetImage: "https://i.postimg.cc/021KBFTt/image.png",
   },
   {
     id: "winner-2",
     name: "Jessica244 - RJ",
-    testimonial: "Slc, ganhei o capacete! Coisa linda. O pack é top, já tô viralizando, e ainda levo esse prêmio pra casa. Recomendo pra todo mundo que quer evoluir no grau!",
+    testimonial: "Meninas, se liga! Ganhei! Tô no grau, viralizando com o pack e agora com um capacete que é puro luxo. Não é só pra menino não, a gente domina também! Podem confiar.",
     helmetImage: "https://i.postimg.cc/QMKjvvQb/image.png",
   },
   {
     id: "winner-3",
     name: "Lucas Almeida - BH",
-    testimonial: "A prova tá aí! O capacete chegou na porta de casa. Pack Viral não tá de brincadeira. Podem confiar, rapaziada!",
+    testimonial: "Tá aqui a prova, pra quem duvidou. Chegou certinho em casa. O pack já é outro nível, mas ganhar um capacete desses no sorteio... aí os caras se superaram. Respeito máximo!",
     helmetImage: "https://i.postimg.cc/3NpbqGxS/image.png"
   },
   {
     id: "winner-4",
     name: "DN_do_Corte - BA",
-    testimonial: "Chegou o meu! Brabo demais, família. O pack sozinho já valeu a pena, o capacete foi a cereja do bolo. Recomendo pra geral que tá no corre do grau!",
+    testimonial: "Bagulho chegou aqui na Bahia! Pense numa felicidade. Já tava fazendo uns vídeos chave com as dicas do pack, agora vou mandar o grau trajado. Valeu demais, Pack Viral!",
     helmetImage: "https://i.postimg.cc/DZfBS3xx/image.png",
   },
     {
     id: "winner-5",
     name: "Rafaela_XT - MG",
-    testimonial: "Tô boba até agora! Achei que não ia dar em nada, mas o capacete chegou aqui em casa. Qualidade monstra! O pack é surreal, já tô fazendo vídeo como profissional.",
+    testimonial: "Gente, tô em choque! O capacete é mais lindo pessoalmente. Já tô me sentindo a própria rainha do grau. O investimento no pack foi nada perto do que eu tô aprendendo e agora esse presentão!",
     helmetImage: "https://i.postimg.cc/wTMZWLc4/image.png",
   }
 ];
