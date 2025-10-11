@@ -19,7 +19,7 @@ export default function Hero() {
           Viralize seu vídeo em menos de <span className="text-purple-400">24 Horas</span>
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
-          O método <strong className="font-bold text-white">"copia e cola"</strong> para bater <strong className="font-bold text-white">+24K de views</strong> com templates e áudios que já fizeram outros perfis de grau <strong className="font-bold text-white">explodirem</strong>.
+          O método <strong className="font-bold text-purple-400">"copia e cola"</strong> para bater <strong className="font-bold text-purple-400">+24K de views</strong> com templates e áudios que já fizeram outros perfis de grau <strong className="font-bold text-purple-400">explodirem</strong>.
         </p>
         <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
           <Link href="#giveaway">QUERO LIBERAR MEU PACK AGORA</Link>
