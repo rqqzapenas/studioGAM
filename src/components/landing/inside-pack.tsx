@@ -45,7 +45,7 @@ export default function InsidePack() {
                 </div>
                 
                 <div className="text-center mt-12">
-                    <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+                    <Button size="lg" asChild className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
                         <Link href="#giveaway">
                             QUERO MEU PACK + ENTRAR NO SORTEIO
                         </Link>

@@ -105,7 +105,7 @@ export default function Bonuses() {
         </div>
         <div className="text-center mt-12">
             <p className="text-white text-xl font-bold mb-4">Acesso a tudo isso por um <span className="text-purple-400">preço único</span>.</p>
-            <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
+            <Button size="lg" asChild className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
                 <Link href="#final-offer">
                     QUERO MEU COMBO COMPLETO
                 </Link>

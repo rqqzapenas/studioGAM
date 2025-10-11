@@ -127,7 +127,7 @@
 
   .scroll-content-horizontal {
     display: flex;
-    animation: scroll-horizontal 25s linear infinite;
+    animation: scroll-horizontal 10s linear infinite;
   }
 
   .scroll-content-horizontal-fast {
@@ -222,4 +222,5 @@ html, body {
 * {
   box-sizing: border-box;
 }
+
 
