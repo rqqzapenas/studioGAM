@@ -4,8 +4,6 @@ import { Button } from "../ui/button";
 import { Gift } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 
 
 const images = [
@@ -16,13 +14,10 @@ const images = [
     { id: "pack-5", src: "https://i.postimg.cc/mZQ3PFb0/imgi-22-fbfd5bb0-2180-45bd-9a1f-3bdff90a5f44.png", alt: "Mais templates de edição", hint: "editing templates" },
     { id: "pack-6", src: "https://i.postimg.cc/fyjYp123/imgi-20-5906ea17-87a3-4646-a34d-9bf916bae836.png", alt: "Outra visualização de templates", hint: "templates preview" }
 ];
+const duplicatedImages = [...images, ...images];
 
 
 export default function InsidePack() {
-    const plugin = React.useRef(
-        Autoplay({ delay: 2000, stopOnInteraction: true })
-    );
-
     return (
         <section className="py-16 px-4 overflow-hidden">
             <div className="max-w-7xl mx-auto">
@@ -30,17 +25,10 @@ export default function InsidePack() {
                     <span className="text-purple-400">VEJA O PACK</span> <span className="text-gray-100">POR DENTRO</span>
                 </h2>
 
-                <Carousel
-                    opts={{
-                        align: "start",
-                        loop: true,
-                    }}
-                    plugins={[plugin.current]}
-                    className="w-full"
-                >
-                    <CarouselContent className="-ml-4">
-                        {images.map((image, index) => (
-                            <CarouselItem key={`${image.id}-${index}`} className="pl-4 basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5">
+                <div className="scroll-loop-horizontal">
+                    <div className="scroll-content-horizontal">
+                        {duplicatedImages.map((image, index) => (
+                            <div key={`${image.id}-${index}`} className="mx-4 flex-shrink-0">
                                 <div className="p-1 h-full flex items-center justify-center">
                                     <Image
                                         src={image.src}
@@ -51,10 +39,10 @@ export default function InsidePack() {
                                         data-ai-hint={image.hint}
                                     />
                                 </div>
-                            </CarouselItem>
+                            </div>
                         ))}
-                    </CarouselContent>
-                </Carousel>
+                    </div>
+                </div>
                 
                 <div className="text-center mt-12">
                     <Button size="lg" asChild className="bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-xl hover:scale-105 transform transition h-auto py-4 px-10 font-headline animated-glow">
