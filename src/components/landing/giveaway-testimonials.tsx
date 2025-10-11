@@ -8,25 +8,21 @@ import { cn } from "@/lib/utils";
 const winners = [
   {
     id: "winner-1",
-    name: "Lucas M. - São Paulo/SP",
-    avatarId: "winner-1-avatar",
-    testimonial: "Caraca, nem acreditei quando vi! Ganhei mesmo o capacete Norisk, brabo demais! Valeu, Pack Viral, o material já é top e ainda vem com esses prêmios. Tmj!",
-    imageHint: "profile portrait"
+    name: "LK do Grau - SP",
+    testimonial: "Na moral, achei que era caô... mas o capacete chegou MESMO! Bagulho é sério. O pack já tinha destravado meus edit, agora com esse Norisk, esquece! Chave demais, vlw!",
+    avatarId: null,
   },
   {
     id: "winner-2",
-    name: "Jéssica S. - Rio de Janeiro/RJ",
-    avatarId: "winner-2-avatar",
-    testimonial: "Gente, surreal! Além de destravar minhas edições, fui sorteada e ganhei o capacete. Qualidade absurda. Obrigada pela oportunidade, super recomendo!",
-    imageHint: "profile portrait"
+    name: "Jessica244 - RJ",
+    testimonial: "Slc, ganhei o capacete! Coisa linda. O pack é top, já tô viralizando, e ainda levo esse prêmio pra casa. Recomendo pra todo mundo que quer evoluir no grau!",
+    avatarId: null,
   },
   {
     id: "winner-3",
-    name: "Lucas Almeida - Belo Horizonte/MG",
-    avatarId: "testimonial-5",
-    testimonial: "Show! Chegou o capacete do sorteio. Valeu demais, rapaziada do Pack Viral! Confiança total.",
-    imageHint: "profile portrait",
-    helmetImage: "https://i.postimg.cc/fbbpZtPC/image.png"
+    name: "Lucas Almeida - BH",
+    testimonial: "A prova tá aí! O capacete chegou na porta de casa. Pack Viral não tá de brincadeira. Podem confiar, rapaziada!",
+    helmetImage: "https://i.postimg.cc/3NpbqGxS/image.png"
   }
 ];
 const duplicatedWinners = [...winners, ...winners];
@@ -41,7 +37,7 @@ const Rating = () => (
 );
 
 const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
-  const avatarImage = PlaceHolderImages.find(img => img.id === winner.avatarId);
+  const avatarImage = winner.avatarId ? PlaceHolderImages.find(img => img.id === winner.avatarId) : null;
 
   return (
     <div className="bg-gradient-to-br from-purple-900/40 to-black/60 rounded-xl p-6 shadow-lg border-2 border-purple-700/80 flex flex-col h-full w-[350px] flex-shrink-0 mx-4 transition-all hover:shadow-purple-500/40 hover:scale-[1.02] hover:border-purple-600">
@@ -64,7 +60,7 @@ const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
             width={60}
             height={60}
             className="w-14 h-14 rounded-full object-cover border-2 border-yellow-400"
-            data-ai-hint={winner.imageHint}
+            data-ai-hint="profile portrait"
           />
         )}
         <div>
