@@ -1,6 +1,5 @@
 import AlertBar from "@/components/landing/alert-bar";
 import Bonuses from "@/components/landing/bonuses";
-import CtaMobile from "@/components/landing/cta-mobile";
 import Different from "@/components/landing/different";
 import Faq from "@/components/landing/faq";
 import FinalOffer from "@/components/landing/final-offer";
@@ -64,7 +63,6 @@ export default function Home() {
         <Faq />
         <Footer />
       </div>
-      <CtaMobile />
     </div>
   );
 }
