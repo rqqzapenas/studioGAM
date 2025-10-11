@@ -25,7 +25,7 @@ const bonuses = [
         title: "Pack com +120 Áudios Virais",
         description: "Mais de 120 músicas e sons em alta pra usar sem medo.",
         value: "Vale R$297,00",
-        image: "https://i.postimg.cc/Jhg7fH20/image.png",
+        image: "https://i.postimg.cc/nh4vcpJH/image.png",
         imageHint: "audio waves icon"
     },
     { 
