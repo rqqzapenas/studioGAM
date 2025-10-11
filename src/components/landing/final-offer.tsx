@@ -61,18 +61,26 @@ export default function FinalOffer() {
                         <span>Pack Viral PRO (+200 templates)</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
-                        <span>CapCut PRO Vitalício</span>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <span>Bônus: CapCut PRO Vitalício</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
-                        <span>+120 Áudios e +300 Figurinhas</span>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <span>Bônus: Pack com +120 Áudios Virais</span>
                     </li>
-                    <li className="flex items-center gap-3 text-yellow-300 animate-pulse" style={{textShadow: '0 0 8px rgba(250, 204, 21, 0.7)'}}>
+                    <li className="flex items-center gap-3">
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <span>Bônus: Manual da Moto</span>
+                    </li>
+                     <li className="flex items-center gap-3">
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <span>Bônus: +300 Figurinhas de Grau</span>
+                    </li>
+                    <li className="flex items-center gap-3 bg-purple-500/30 text-yellow-300 rounded-md p-2 -mx-2 border border-purple-500 shadow-inner" style={{textShadow: '0 0 8px rgba(250, 204, 21, 0.7)'}}>
                         <Gift className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
                         <span className="font-bold">Participa do Sorteio do Capacete</span>
                     </li>
-                     <li className="flex items-center gap-3">
+                     <li className="flex items-center gap-3 mt-3">
                         <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
                         <span>Acesso Vitalício e Atualizações</span>
                     </li>
