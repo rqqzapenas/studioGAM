@@ -127,15 +127,15 @@
 
   .scroll-content-horizontal {
     display: flex;
-    animation: scroll-horizontal 40s linear infinite;
+    animation: scroll-horizontal 25s linear infinite;
   }
 
   @keyframes scroll-horizontal {
     from {
-      transform: translateX(0);
+      transform: translateX(-50%);
     }
     to {
-      transform: translateX(-50%);
+      transform: translateX(0);
     }
   }
 }
@@ -214,3 +214,6 @@ html, body {
   overflow-x: hidden;
 }
 
+* {
+  box-sizing: border-box;
+}
