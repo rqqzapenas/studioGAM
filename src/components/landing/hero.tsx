@@ -11,12 +11,13 @@ export default function Hero() {
         loop
         playsInline
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
+        style={{ transform: 'scale(1.1)' }}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-purple-900/60 z-0"></div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight font-headline uppercase text-gray-100" style={{ textShadow: '0 0 15px rgba(168, 85, 247, 0.5)' }}>
-          <span className="text-purple-400">Viralize</span> seu vídeo em <span className="text-purple-400">menos</span> de <span className="text-purple-400">24 Horas</span>
+          <span className="text-purple-400">Viralize</span> seu vídeo em menos de <span className="text-purple-400">24 Horas</span>
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed">
           O método <strong className="font-bold text-purple-400">"copia e cola"</strong> para bater <strong className="font-bold text-purple-400">+24K de views</strong> com templates e áudios que já fizeram outros perfis de grau <strong className="font-bold text-purple-400">explodirem</strong>.
