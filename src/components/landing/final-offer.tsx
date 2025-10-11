@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 import CountdownTimer from "./countdown-timer";
-import { Check, Star, X, Gift } from "lucide-react";
+import { Check, Star, X, Gift, Infinity } from "lucide-react";
 
 export default function FinalOffer() {
   return (
@@ -44,7 +44,7 @@ export default function FinalOffer() {
             {/* Plano Completo */}
             <div className="border-2 border-purple-500 rounded-2xl p-6 flex flex-col bg-gradient-to-br from-purple-900/50 to-purple-800/40 backdrop-blur-md relative shadow-[0_0_35px_rgba(168,85,247,0.6)]">
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-purple-500 text-white px-4 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
-                    <Star className="w-4 h-4" />
+                    <Star className="w-4 h-4" fill="currentColor" />
                     RECOMENDADO
                 </div>
                 <h3 className="text-2xl md:text-3xl font-black text-purple-300 mb-4 uppercase tracking-wider">Plano Completo</h3>
@@ -61,19 +61,19 @@ export default function FinalOffer() {
                         <span>Pack Viral PRO (+200 templates)</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0" fill="currentColor"/>
                         <span>Bônus: CapCut PRO Vitalício</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0" fill="currentColor"/>
                         <span>Bônus: Pack com +120 Áudios Virais</span>
                     </li>
                     <li className="flex items-center gap-3">
-                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0" fill="currentColor"/>
                         <span>Bônus: Manual da Moto</span>
                     </li>
                      <li className="flex items-center gap-3">
-                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <Star className="w-5 h-5 text-yellow-300 flex-shrink-0" fill="currentColor"/>
                         <span>Bônus: +300 Figurinhas de Grau</span>
                     </li>
                     <li className="flex items-center gap-3 bg-purple-500/30 text-yellow-300 rounded-md p-2 -mx-2 border border-purple-500 shadow-inner" style={{textShadow: '0 0 8px rgba(250, 204, 21, 0.7)'}}>
@@ -81,7 +81,7 @@ export default function FinalOffer() {
                         <span className="font-bold">Participa do Sorteio do Capacete</span>
                     </li>
                      <li className="flex items-center gap-3 mt-3">
-                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
+                        <Infinity className="w-5 h-5 text-green-400 flex-shrink-0" />
                         <span>Acesso Vitalício e Atualizações</span>
                     </li>
                 </ul>
