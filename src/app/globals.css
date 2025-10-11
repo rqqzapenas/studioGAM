@@ -64,7 +64,6 @@
 @layer base {
   * {
     @apply border-border;
-    box-sizing: border-box;
   }
   body {
     @apply bg-background text-foreground;
@@ -81,7 +80,40 @@
   .main-content > section > div {
       @apply mx-auto;
   }
+
+  .scroll-loop {
+    height: 3rem; /* altura visível */
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+  }
+
+  .scroll-content {
+    display: flex;
+    flex-direction: column;
+    animation: scroll-up 10s linear infinite;
+  }
+
+  .scroll-content li {
+    font-size: 1rem;
+    text-align: center;
+    padding: 0.5rem 0;
+    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* ANIMAÇÃO: scroll vertical suave e looping */
+  @keyframes scroll-up {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(-50%);
+    }
+  }
 }
+
 
 @layer utilities {
   .animated-gradient {

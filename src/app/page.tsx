@@ -15,12 +15,14 @@ import WhatYouGet from "@/components/landing/what-you-get";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GiveawayTestimonials from "@/components/landing/giveaway-testimonials";
+import VerticalScroll from "@/components/landing/vertical-scroll";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white animated-gradient">
       <AlertBar />
       <Hero />
+      <VerticalScroll />
       <div className="main-content">
         <Problems />
         <Different />
