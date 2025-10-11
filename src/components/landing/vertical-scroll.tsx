@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Tv, Trophy, Package } from 'lucide-react';
+import { ThumbsDown, Clock, EyeOff } from 'lucide-react';
 
 export default function VerticalScroll() {
   const items = [
-    { text: "Depoimentos Reais", icon: Tv },
-    { text: "Quem já ganhou o capacete", icon: Trophy },
-    { text: "VEJA O PACK POR DENTRO >", icon: Package },
+    { text: "Postar vídeo e flopar...", icon: ThumbsDown },
+    { text: "Perder horas editando...", icon: Clock },
+    { text: "E o resultado ser ignorado...", icon: EyeOff },
   ];
 
   // Duplicate the items for a seamless loop
