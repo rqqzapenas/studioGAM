@@ -1,10 +1,10 @@
 import { Button } from "../ui/button";
 import CountdownTimer from "./countdown-timer";
-import { Check, Star, X } from "lucide-react";
+import { Check, Star, X, Gift } from "lucide-react";
 
 export default function FinalOffer() {
   return (
-    <section className="py-20 px-4">
+    <section id="final-offer" className="py-20 px-4 scroll-mt-20">
       <div className="mx-auto text-center">
         <h2 className="text-3xl md:text-6xl font-black text-white mb-2 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
         <p className="text-white font-bold text-base md:text-lg mb-2">⚡ Oferta válida para as <span className="text-purple-400">próximas 47 vagas</span> disponíveis.</p>
@@ -24,7 +24,11 @@ export default function FinalOffer() {
                     </li>
                     <li className="flex items-center gap-3">
                         <X className="w-5 h-5 text-red-500 flex-shrink-0" />
-                        <span className="line-through">8 Bônus Exclusivos</span>
+                        <span className="line-through">Bônus Exclusivos</span>
+                    </li>
+                     <li className="flex items-center gap-3">
+                        <X className="w-5 h-5 text-red-500 flex-shrink-0" />
+                        <span className="line-through">Sorteio do Capacete</span>
                     </li>
                      <li className="flex items-center gap-3">
                         <X className="w-5 h-5 text-red-500 flex-shrink-0" />
@@ -50,7 +54,7 @@ export default function FinalOffer() {
                         R$27<span className="text-3xl md:text-4xl">,90</span>
                     </div>
                 </div>
-                <p className="text-purple-200 mb-6 flex-grow text-sm md:text-base">Acesso completo ao Pack PRO + Todos os 8 Bônus + Acesso vitalício.</p>
+                <p className="text-purple-200 mb-6 flex-grow text-sm md:text-base">Acesso completo ao Pack PRO + Todos os Bônus + Acesso vitalício.</p>
                 <ul className="text-left space-y-3 text-white mb-8 text-sm md:text-base">
                      <li className="flex items-center gap-3">
                         <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
@@ -58,7 +62,15 @@ export default function FinalOffer() {
                     </li>
                     <li className="flex items-center gap-3">
                         <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
-                        <span>Todos os 8 Bônus Exclusivos</span>
+                        <span>CapCut PRO Vitalício</span>
+                    </li>
+                    <li className="flex items-center gap-3">
+                        <Check className="w-5 h-5 text-green-400 flex-shrink-0" />
+                        <span>+120 Áudios e +300 Figurinhas</span>
+                    </li>
+                    <li className="flex items-center gap-3 text-yellow-300 animate-pulse" style={{textShadow: '0 0 8px rgba(250, 204, 21, 0.7)'}}>
+                        <Gift className="w-5 h-5 text-yellow-300 flex-shrink-0"/>
+                        <span className="font-bold">Participa do Sorteio do Capacete</span>
                     </li>
                      <li className="flex items-center gap-3">
                         <Check className="w-5 h-5 text-green-400 flex-shrink-0" />

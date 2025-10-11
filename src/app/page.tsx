@@ -12,10 +12,11 @@ import Problems from "@/components/landing/problems";
 import Testimonials from "@/components/landing/testimonials";
 import Giveaway from "@/components/landing/giveaway";
 import WhatYouGet from "@/components/landing/what-you-get";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GiveawayTestimonials from "@/components/landing/giveaway-testimonials";
 import VerticalScroll from "@/components/landing/vertical-scroll";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -50,14 +51,17 @@ export default function Home() {
           <ArrowDown className="w-6 h-6 text-purple-500 animate-bounce" />
         </div>
         <FinalOffer />
-        <Faq />
         <div className="py-16 px-4 text-center">
-          <h3 className="text-2xl md:text-3xl font-black text-white mb-4 font-headline uppercase">Acesso <span className="text-purple-400">Imediato</span> por Apenas 27,90</h3>
-          <p className="text-purple-200 mb-8">Libere seu pack e todos os bônus agora mesmo.</p>
-          <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
-              QUERO LIBERAR MEU PACK AGORA
+          <HelpCircle className="w-10 h-10 text-purple-400 mx-auto mb-4"/>
+          <h3 className="text-2xl md:text-3xl font-black text-white mb-4 font-headline uppercase">Ainda tem alguma <span className="text-purple-400">dúvida</span>?</h3>
+          <p className="text-purple-200 mb-8 max-w-xl mx-auto">Relaxe. Logo abaixo você encontra as respostas para as perguntas mais comuns. Se a sua não estiver ali, é só clicar no botão e garantir seu acesso.</p>
+          <Button size="lg" asChild className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow">
+              <Link href="#final-offer">
+                QUERO LIBERAR MEU PACK AGORA
+              </Link>
           </Button>
         </div>
+        <Faq />
         <Footer />
       </div>
       <CtaMobile />

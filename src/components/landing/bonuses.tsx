@@ -25,7 +25,7 @@ const bonuses = [
         title: "Pack com +120 Áudios Virais",
         description: "Mais de 120 músicas e sons em alta pra usar sem medo.",
         value: "Vale R$297,00",
-        image: "https://i.postimg.cc/V66d9b0q/image.png",
+        image: "https://i.postimg.cc/Jhg7fH20/image.png",
         imageHint: "audio waves icon"
     },
     { 
@@ -33,7 +33,7 @@ const bonuses = [
         title: "Manual da Moto até o Final do Ano",
         description: "Um guia prático para te ajudar a conquistar sua moto.",
         value: "Vale R$197,00",
-        image: "https://i.postimg.cc/tCTJc0H1/image.png",
+        image: "https://i.postimg.cc/Jhg7fH20/image.png",
         imageHint: "motorcycle manual icon"
     },
     { 
