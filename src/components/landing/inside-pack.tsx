@@ -26,7 +26,7 @@ export default function InsidePack() {
                 </h2>
 
                 <div className="scroll-loop-horizontal">
-                    <div className="scroll-content-horizontal-fast">
+                    <div className="scroll-content-horizontal">
                         {duplicatedImages.map((image, index) => (
                             <div key={`${image.id}-${index}`} className="mx-4 flex-shrink-0">
                                 <div className="p-1 h-full flex items-center justify-center">
