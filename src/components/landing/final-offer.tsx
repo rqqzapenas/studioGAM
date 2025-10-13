@@ -10,7 +10,7 @@ export default function FinalOffer() {
         <h2 className="text-3xl md:text-6xl font-black text-white mb-2 font-headline uppercase tracking-widest">Oferta <span className="text-purple-400">Final</span></h2>
         <p className="text-white font-bold text-base md:text-lg mb-2">⚡ Oferta válida para as <span className="text-purple-400">próximas 47 vagas</span> disponíveis.</p>
         <CountdownTimer />
-        <div className="grid md:grid-cols-2 gap-8 mt-10 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 items-stretch">
             {/* Plano Básico */}
             <div className="border-2 border-purple-800/80 rounded-2xl p-6 flex flex-col bg-black/40 backdrop-blur-sm text-gray-400 transition-all hover:border-purple-700">
                 <h3 className="text-xl md:text-2xl font-bold mb-4">Plano Básico</h3>
