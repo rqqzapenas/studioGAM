@@ -1,13 +1,35 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // This is a modified version of a script by Pavel Dobryakov.
 // https://github.com/PavelDoGreat/WebGL-Fluid-Simulation
 
 const FluidBackground = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const [reduceMotion, setReduceMotion] = useState(false);
 
     useEffect(() => {
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setReduceMotion(mediaQuery.matches);
+
+        const handleChange = (e: MediaQueryListEvent) => {
+            setReduceMotion(e.matches);
+        };
+
+        mediaQuery.addEventListener('change', handleChange);
+
+        return () => {
+            mediaQuery.removeEventListener('change', handleChange);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (reduceMotion) {
+            // If user prefers reduced motion, we do not initialize the WebGL canvas.
+            // This saves significant CPU/GPU resources.
+            return;
+        }
+
         const canvas = canvasRef.current;
         if (!canvas) return;
 
@@ -859,7 +881,11 @@ const FluidBackground = () => {
 
         webGLFluid(canvas);
 
-    }, []);
+    }, [reduceMotion]);
+
+    if (reduceMotion) {
+        return null; // Don't render the canvas at all if motion is reduced
+    }
 
     return <canvas ref={canvasRef} id="fluid-canvas" />;
 };
