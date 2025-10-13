@@ -1,5 +1,6 @@
 import { Button } from "../ui/button";
 import { Gift, Flame } from "lucide-react";
+import Link from "next/link";
 
 export default function Giveaway() {
   return (
@@ -29,8 +30,10 @@ export default function Giveaway() {
             <Flame className="w-5 h-5 inline-block mr-2 animate-pulse" />
             <span>Restam apenas 47 vagas para participar</span>
         </div>
-        <Button size="lg" className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow whitespace-normal">
-          Quero participar do sorteio + liberar meu pack
+        <Button size="lg" asChild className="w-full md:w-auto bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg hover:scale-105 transform transition h-auto py-4 px-8 animated-glow whitespace-normal">
+          <Link href="#final-offer">
+            Quero participar do sorteio + liberar meu pack
+          </Link>
         </Button>
       </div>
     </section>
