@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import CountdownTimer from "./countdown-timer";
 import { Check, Star, X, Gift, Infinity, ArrowDown, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function FinalOffer() {
   return (
@@ -90,8 +91,8 @@ export default function FinalOffer() {
                         <span>Acesso Vitalício e Atualizações</span>
                     </li>
                 </ul>
-                <Button className="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
-                    QUERO LIBERAR MEU PACK AGORA
+                <Button asChild className="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
+                    <Link href="#">QUERO LIBERAR MEU PACK AGORA</Link>
                 </Button>
                  <p className="text-xs text-center mt-3 text-purple-300/80">Pagamento único. Acesso imediato.</p>
             </div>
