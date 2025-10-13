@@ -36,8 +36,10 @@ export default function FinalOffer() {
                         <span className="line-through">Acesso Vitalício</span>
                     </li>
                 </ul>
-                <Button variant="outline" className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
+                <Button variant="outline" asChild className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
+                  <Link href="https://seguropagamentos.com.br/packviral244">
                     Assinar Plano Básico
+                  </Link>
                 </Button>
                 <p className="text-xs text-center mt-3 text-purple-400/70 hidden md:flex items-center justify-center gap-1">
                   O plano Completo é mais vantajoso. Confira ao lado <ArrowRight className="w-3 h-3"/>
@@ -92,7 +94,7 @@ export default function FinalOffer() {
                     </li>
                 </ul>
                 <Button asChild className="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
-                    <Link href="#">QUERO LIBERAR MEU PACK AGORA</Link>
+                    <Link href="https://seguropagamentos.com.br/packviral244completo">QUERO LIBERAR MEU PACK AGORA</Link>
                 </Button>
                  <p className="text-xs text-center mt-3 text-purple-300/80">Pagamento único. Acesso imediato.</p>
             </div>
