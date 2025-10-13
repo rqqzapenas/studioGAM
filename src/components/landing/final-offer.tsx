@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 import CountdownTimer from "./countdown-timer";
-import { Check, Star, X, Gift, Infinity } from "lucide-react";
+import { Check, Star, X, Gift, Infinity, ArrowDown, ArrowRight } from "lucide-react";
 
 export default function FinalOffer() {
   return (
@@ -38,7 +38,12 @@ export default function FinalOffer() {
                 <Button variant="outline" className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
                     Assinar Plano Básico
                 </Button>
-                <p className="text-xs text-center mt-3 text-purple-400/70">O plano Completo é mais vantajoso. Confira ao lado &rarr;</p>
+                <p className="text-xs text-center mt-3 text-purple-400/70 hidden md:flex items-center justify-center gap-1">
+                  O plano Completo é mais vantajoso. Confira ao lado <ArrowRight className="w-3 h-3"/>
+                </p>
+                 <p className="text-xs text-center mt-3 text-purple-400/70 flex md:hidden items-center justify-center gap-1">
+                  O plano Completo é mais vantajoso. Confira abaixo <ArrowDown className="w-3 h-3"/>
+                </p>
             </div>
 
             {/* Plano Completo */}
