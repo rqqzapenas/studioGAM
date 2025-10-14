@@ -1,18 +1,17 @@
 import { Button } from "../ui/button";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <section className="relative px-4 py-24 md:py-32 text-center overflow-hidden h-[80vh] md:h-screen flex flex-col justify-center items-center">
-      <video
-        src="/video_02.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
+      <Image
+        src="/hero-background.webp"
+        alt="Background de um motociclista fazendo manobra"
+        fill
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
         style={{ transform: 'scale(1.1)' }}
+        priority
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-purple-900/60 z-0"></div>
 

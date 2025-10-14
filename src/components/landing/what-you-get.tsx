@@ -7,7 +7,11 @@ export default function WhatYouGet() {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
+    // We delay mounting the player slightly to ensure the page is interactive first.
+    const timer = setTimeout(() => {
+        setIsMounted(true);
+    }, 1000); // Increased delay to ensure main thread is free
+    return () => clearTimeout(timer);
   }, []);
 
   return (
@@ -21,15 +25,9 @@ export default function WhatYouGet() {
         </p>
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
-          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive"></Script>
-          <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="afterInteractive"></Script>
-          <style>{`
-            .wistia_responsive_padding { 
-              background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/vrtqhfkqb1/swatch'); 
-              filter: blur(5px);
-            }
-          `}</style>
-          {isMounted && (
+          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" />
+          
+          {isMounted ? (
             <div
               className="wistia_responsive_padding"
               style={{ padding: "56.25% 0 0 0", position: "relative" }}
@@ -51,6 +49,20 @@ export default function WhatYouGet() {
                   &nbsp;
                 </div>
               </div>
+            </div>
+          ) : (
+            <div 
+              style={{ 
+                padding: "56.25% 0 0 0", 
+                position: "relative", 
+                background: "url(https://i.postimg.cc/44zvYhJD/imgi-24-c79ef4fa-b6e6-4ebb-bdb0-c9eb06423691.png) no-repeat center center",
+                backgroundSize: 'cover',
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center' 
+              }}
+            >
+                <p className="text-purple-300">Carregando vídeo...</p>
             </div>
           )}
         </div>
