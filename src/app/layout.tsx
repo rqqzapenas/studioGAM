@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <Script id="utmify-pixel" strategy="beforeInteractive">
+        <Script id="utmify-pixel" strategy="afterInteractive">
           {`
             window.pixelId = "68ed06d0088ce033bc312b53";
             (function(){
