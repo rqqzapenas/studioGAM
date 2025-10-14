@@ -7,20 +7,19 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function FinalOffer() {
-  const [utmParams, setUtmParams] = useState('');
+  const [finalUrlPlanoBasico, setFinalUrlPlanoBasico] = useState("https://seguropagamentos.com.br/packviral244");
+  const [finalUrlPlanoCompleto, setFinalUrlPlanoCompleto] = useState("https://seguropagamentos.com.br/packviral244completo");
 
   useEffect(() => {
-    // This code runs only on the client side
+    // This code runs only on the client side, ensuring window and localStorage are available.
     const storedUtmParams = JSON.parse(localStorage.getItem("utmify_params") || "{}");
     const query = new URLSearchParams(storedUtmParams).toString();
-    setUtmParams(query);
+
+    if (query) {
+      setFinalUrlPlanoBasico(`https://seguropagamentos.com.br/packviral244?${query}`);
+      setFinalUrlPlanoCompleto(`https://seguropagamentos.com.br/packviral244completo?${query}`);
+    }
   }, []);
-
-  const baseUrlPlanoBasico = "https://seguropagamentos.com.br/packviral244";
-  const baseUrlPlanoCompleto = "https://seguropagamentos.com.br/packviral244completo";
-
-  const finalUrlPlanoBasico = utmParams ? `${baseUrlPlanoBasico}?${utmParams}` : baseUrlPlanoBasico;
-  const finalUrlPlanoCompleto = utmParams ? `${baseUrlPlanoCompleto}?${utmParams}` : baseUrlPlanoCompleto;
 
   return (
     <section id="final-offer" className="py-20 px-4 scroll-mt-20">
@@ -121,3 +120,5 @@ export default function FinalOffer() {
     </section>
   );
 }
+
+    
