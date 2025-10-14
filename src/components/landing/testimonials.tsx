@@ -7,27 +7,27 @@ import { cn } from "@/lib/utils";
 
 const testimonials = [
   {
-    name: "@depoimento.insta.1",
+    name: "@guilherme.grau",
     image: "https://i.postimg.cc/4dBSb24C/depinsta01.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@depoimento.insta.2",
+    name: "@jsferraz",
     image: "https://i.postimg.cc/262KF9kP/depinsta02.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "@depoimento.insta.3",
+    name: "@erickfabio",
     image: "https://i.postimg.cc/JnP2cY7V/depinsta03.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "Depoimento WhatsApp 1",
+    name: "Felipe (Whats)",
     image: "https://i.postimg.cc/x88FsG8W/depzap01.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "Depoimento WhatsApp 2",
+    name: "Lucas (Whats)",
     image: "https://i.postimg.cc/sxx0nP1d/depzap02.webp",
     imageHint: "testimonial message screenshot"
   }

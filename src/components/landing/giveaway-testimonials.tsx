@@ -2,32 +2,27 @@
 import Image from "next/image";
 import { Star, Trophy } from "lucide-react";
 import React from "react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
 
 const winners = [
   {
     id: "winner-1",
-    name: "Ganhador Sorteio #1",
-    testimonial: "Depoimento do ganhador sobre o prêmio e o pack.",
+    name: "Lucas M.",
     helmetImage: "https://i.postimg.cc/VvvH79vK/depsorteio01.webp",
   },
   {
     id: "winner-2",
-    name: "Ganhadora Sorteio #2",
-    testimonial: "Depoimento da ganhadora sobre o prêmio e o pack.",
+    name: "Jéssica S.",
     helmetImage: "https://i.postimg.cc/kGGhjNGY/depsorteio02.webp",
   },
   {
     id: "winner-3",
-    name: "Ganhador Sorteio #3",
-    testimonial: "Depoimento do ganhador sobre o prêmio e o pack.",
+    name: "Bruno G.",
     helmetImage: "https://i.postimg.cc/VvvH79vH/depsorteio03.webp"
   },
   {
     id: "winner-4",
-    name: "Ganhadora Sorteio #4",
-    testimonial: "Depoimento da ganhadora sobre o prêmio e o pack.",
+    name: "Fernanda R.",
     helmetImage: "https://i.postimg.cc/ZnnDfPn2/depsorteio04.webp",
   }
 ];
@@ -44,14 +39,15 @@ const Rating = () => (
 
 const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
   return (
-    <div className="bg-gradient-to-br from-purple-900/40 to-black/60 rounded-xl p-6 shadow-lg border-2 border-purple-700/80 flex flex-col h-full w-[350px] flex-shrink-0 mx-4 transition-all hover:shadow-purple-500/40 hover:scale-[1.02] hover:border-purple-600">
+    <div className="bg-gradient-to-br from-purple-900/40 to-black/60 rounded-xl p-6 shadow-lg border-2 border-purple-700/80 flex flex-col h-full w-[300px] md:w-[350px] flex-shrink-0 mx-4 transition-all hover:shadow-purple-500/40 hover:scale-[1.02] hover:border-purple-600">
       {winner.helmetImage && (
-         <div className="relative w-full aspect-[9/16] mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
+         <div className="relative w-full aspect-auto mb-4 rounded-md overflow-hidden shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
             <Image
                 src={winner.helmetImage}
                 alt="Depoimento de ganhador do sorteio"
-                fill
-                className="object-contain"
+                width={300}
+                height={400}
+                className="w-full h-auto object-contain"
                 data-ai-hint="testimonial screenshot"
             />
         </div>
@@ -62,7 +58,7 @@ const WinnerCard = ({ winner }: { winner: (typeof winners)[0] }) => {
           <Rating />
         </div>
       </div>
-      <div className="mt-4 pt-4 border-t border-purple-800 flex items-center gap-2 text-sm text-yellow-400/90 font-semibold">
+      <div className="mt-auto pt-4 border-t border-purple-800 flex items-center gap-2 text-sm text-yellow-400/90 font-semibold">
         <Trophy className="w-5 h-5" />
         <span>Ganhador(a) do Sorteio</span>
       </div>
