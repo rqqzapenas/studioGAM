@@ -1,9 +1,27 @@
+"use client";
+
 import { Button } from "../ui/button";
 import CountdownTimer from "./countdown-timer";
 import { Check, Star, X, Gift, Infinity, ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function FinalOffer() {
+  const [utmParams, setUtmParams] = useState('');
+
+  useEffect(() => {
+    // This code runs only on the client side
+    const storedUtmParams = JSON.parse(localStorage.getItem("utmify_params") || "{}");
+    const query = new URLSearchParams(storedUtmParams).toString();
+    setUtmParams(query);
+  }, []);
+
+  const baseUrlPlanoBasico = "https://seguropagamentos.com.br/packviral244";
+  const baseUrlPlanoCompleto = "https://seguropagamentos.com.br/packviral244completo";
+
+  const finalUrlPlanoBasico = utmParams ? `${baseUrlPlanoBasico}?${utmParams}` : baseUrlPlanoBasico;
+  const finalUrlPlanoCompleto = utmParams ? `${baseUrlPlanoCompleto}?${utmParams}` : baseUrlPlanoCompleto;
+
   return (
     <section id="final-offer" className="py-20 px-4 scroll-mt-20">
       <div className="mx-auto max-w-4xl text-center">
@@ -37,7 +55,7 @@ export default function FinalOffer() {
                     </li>
                 </ul>
                 <Button variant="outline" asChild className="w-full mt-auto border-gray-600 text-gray-400 hover:bg-gray-800 hover:text-white">
-                  <Link href="https://seguropagamentos.com.br/packviral244">
+                  <Link href={finalUrlPlanoBasico}>
                     Assinar Plano Básico
                   </Link>
                 </Button>
@@ -94,7 +112,7 @@ export default function FinalOffer() {
                     </li>
                 </ul>
                 <Button asChild className="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white font-black text-lg md:text-xl hover:scale-105 transform transition h-auto py-4 animated-glow mt-auto">
-                    <Link href="https://seguropagamentos.com.br/packviral244completo">QUERO LIBERAR MEU PACK AGORA</Link>
+                    <Link href={finalUrlPlanoCompleto}>QUERO LIBERAR MEU PACK AGORA</Link>
                 </Button>
                  <p className="text-xs text-center mt-3 text-purple-300/80">Pagamento único. Acesso imediato.</p>
             </div>
