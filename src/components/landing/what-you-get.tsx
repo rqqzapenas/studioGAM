@@ -1,19 +1,8 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
 
 export default function WhatYouGet() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    // We delay mounting the player slightly to ensure the page is interactive first.
-    const timer = setTimeout(() => {
-        setIsMounted(true);
-    }, 1000); // Increased delay to ensure main thread is free
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <section className="py-20 px-4 bg-black/30 section-transition-bottom">
       <div className="max-w-4xl mx-auto text-center">
@@ -26,45 +15,46 @@ export default function WhatYouGet() {
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
           <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" />
+          <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="afterInteractive" />
           
-          {isMounted ? (
+          <div
+            className="wistia_responsive_padding"
+            style={{ padding: "56.25% 0 0 0", position: "relative" }}
+          >
             <div
-              className="wistia_responsive_padding"
-              style={{ padding: "56.25% 0 0 0", position: "relative" }}
-            >
-              <div
-                className="wistia_responsive_wrapper"
-                style={{
-                  height: "100%",
-                  left: 0,
-                  position: "absolute",
-                  top: 0,
-                  width: "100%",
-                }}
-              >
-                <div
-                  className="wistia_embed wistia_async_vrtqhfkqb1 videoFoam=true"
-                  style={{ height: "100%", position: "relative", width: "100%" }}
-                >
-                  &nbsp;
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div 
-              style={{ 
-                padding: "56.25% 0 0 0", 
-                position: "relative", 
-                background: "url(https://i.postimg.cc/44zvYhJD/imgi-24-c79ef4fa-b6e6-4ebb-bdb0-c9eb06423691.png) no-repeat center center",
-                backgroundSize: 'cover',
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center' 
+              className="wistia_responsive_wrapper"
+              style={{
+                height: "100%",
+                left: 0,
+                position: "absolute",
+                top: 0,
+                width: "100%",
               }}
             >
-                <p className="text-purple-300">Carregando vídeo...</p>
+              <div
+                className="wistia_embed wistia_async_vrtqhfkqb1 videoFoam=true"
+                style={{ height: "100%", position: "relative", width: "100%" }}
+              >
+                <div 
+                  className="wistia_swatch" 
+                  style={{
+                    height:"100%",
+                    left:0,
+                    opacity:0,
+                    overflow:"hidden",
+                    position:"absolute",
+                    top:0,
+                    transition:"opacity 200ms",
+                    width:"100%",
+                    backgroundImage: "url(https://fast.wistia.com/embed/medias/vrtqhfkqb1/swatch)",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "center",
+                    backgroundSize: "contain",
+                  }}
+                ></div>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>
