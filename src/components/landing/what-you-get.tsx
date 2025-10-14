@@ -1,8 +1,15 @@
 "use client";
 
 import Script from "next/script";
+import { useEffect, useState } from "react";
 
 export default function WhatYouGet() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <section className="py-20 px-4 bg-black/30 section-transition-bottom">
       <div className="max-w-4xl mx-auto text-center">
@@ -17,17 +24,36 @@ export default function WhatYouGet() {
           <Script src="https://fast.wistia.com/player.js" strategy="beforeInteractive"></Script>
           <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="beforeInteractive"></Script>
           <style>{`
-            wistia-player[media-id='vrtqhfkqb1']:not(:defined) { 
+            .wistia_responsive_padding { 
               background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/vrtqhfkqb1/swatch'); 
-              display: block; 
-              filter: blur(5px); 
-              padding-top:56.25%; 
+              filter: blur(5px);
             }
-          `}</style> 
-          {/* @ts-ignore */}
-          <wistia-player media-id="vrtqhfkqb1" aspect="1.7777777777777777"></wistia-player>
+          `}</style>
+          {isMounted && (
+            <div
+              className="wistia_responsive_padding"
+              style={{ padding: "56.25% 0 0 0", position: "relative" }}
+            >
+              <div
+                className="wistia_responsive_wrapper"
+                style={{
+                  height: "100%",
+                  left: 0,
+                  position: "absolute",
+                  top: 0,
+                  width: "100%",
+                }}
+              >
+                <div
+                  className="wistia_embed wistia_async_vrtqhfkqb1 videoFoam=true"
+                  style={{ height: "100%", position: "relative", width: "100%" }}
+                >
+                  &nbsp;
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-
       </div>
     </section>
   );
