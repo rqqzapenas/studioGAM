@@ -19,7 +19,7 @@ export default function Problems() {
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
             <Image
-                src="https://i.postimg.cc/DwGMQmjF/image.png"
+                src="https://i.postimg.cc/x88FsGq2/topico1.webp"
                 alt="Exemplo de vídeo com poucas visualizações"
                 width={800}
                 height={450}

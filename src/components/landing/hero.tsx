@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="relative px-4 py-24 md:py-32 text-center overflow-hidden h-[80vh] md:h-screen flex flex-col justify-center items-center">
       <Image
-        src="https://i.postimg.cc/qMwPtkgG/e467e6bc3fca7d5ef4bc0d1630c24c10.jpg"
+        src="https://i.postimg.cc/6qPbF7Gq/fotopraheadline.webp"
         alt="Background de um motociclista fazendo manobra"
         fill
         className="absolute top-0 left-0 w-full h-full object-cover z-0"

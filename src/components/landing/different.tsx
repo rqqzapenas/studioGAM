@@ -27,7 +27,7 @@ export default function Different() {
             </p>
             <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
                 <Image
-                    src="https://i.postimg.cc/hPW4bQsZ/image.png"
+                    src="https://i.postimg.cc/wMMbW53x/topicoantesxdepois.webp"
                     alt="Demonstração do Pack Viral 244"
                     width={800}
                     height={450}

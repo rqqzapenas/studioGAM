@@ -7,23 +7,28 @@ import { cn } from "@/lib/utils";
 
 const testimonials = [
   {
-    name: "@guilherme.grau",
-    image: "https://i.postimg.cc/zGwszkvT/1-1-473x1024.png",
+    name: "@depoimento.insta.1",
+    image: "https://i.postimg.cc/4dBSb24C/depinsta01.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "jsferraz",
-    image: "https://i.postimg.cc/P5bgXMJ5/6-473x1024.png",
+    name: "@depoimento.insta.2",
+    image: "https://i.postimg.cc/262KF9kP/depinsta02.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "erickfabio",
-    image: "https://i.postimg.cc/dVRbs930/8-473x1024.png",
+    name: "@depoimento.insta.3",
+    image: "https://i.postimg.cc/JnP2cY7V/depinsta03.webp",
     imageHint: "testimonial message screenshot"
   },
   {
-    name: "nelsonandrande",
-    image: "https://i.postimg.cc/ht8kD0vj/7-473x1024.png",
+    name: "Depoimento WhatsApp 1",
+    image: "https://i.postimg.cc/x88FsG8W/depzap01.webp",
+    imageHint: "testimonial message screenshot"
+  },
+  {
+    name: "Depoimento WhatsApp 2",
+    image: "https://i.postimg.cc/sxx0nP1d/depzap02.webp",
     imageHint: "testimonial message screenshot"
   }
 ];

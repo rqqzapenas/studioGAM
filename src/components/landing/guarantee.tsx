@@ -15,7 +15,7 @@ export default function Guarantee() {
         </p>
         <div className="flex flex-col md:flex-row items-center justify-center gap-8">
             <div className="relative w-48 h-48">
-                <Image src="https://i.postimg.cc/nr4LnDDV/image.png" alt="Selo de Garantia 30 dias" layout="fill" objectFit="contain" data-ai-hint="guarantee badge" className="filter drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
+                <Image src="https://i.postimg.cc/hvv3C8hq/garantia.webp" alt="Selo de Garantia 30 dias" layout="fill" objectFit="contain" data-ai-hint="guarantee badge" className="filter drop-shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
             </div>
             <div className="flex flex-col gap-4 text-left">
                 <div className="flex items-center gap-3 bg-purple-900/30 p-4 rounded-lg border-l-4 border-purple-400 backdrop-blur-sm">
