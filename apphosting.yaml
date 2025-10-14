@@ -6,7 +6,9 @@ runConfig:
   # more instances in response to increased traffic.
   maxInstances: 1
 headers:
-  - source: /video_03.mp4
+  - source: "/**.mp4"
     headers:
       - key: Content-Type
         value: video/mp4
+      - key: Cache-Control
+        value: public, max-age=31536000, immutable

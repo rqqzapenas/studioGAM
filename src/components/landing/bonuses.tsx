@@ -60,6 +60,7 @@ const BonusCard = ({ bonus }: { bonus: typeof bonuses[0] }) => (
                         muted
                         loop
                         playsInline
+                        preload="auto"
                         className="w-14 h-14 object-cover"
                         data-ai-hint={bonus.imageHint}
                     />

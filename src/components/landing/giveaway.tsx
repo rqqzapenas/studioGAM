@@ -16,13 +16,14 @@ export default function Giveaway() {
         <p className="text-lg text-purple-200 mb-6 max-w-2xl mx-auto">
           Ao adquirir o Pack Viral PRO, você automaticamente entra no sorteio de um capacete original Norisk.
         </p>
-        <div className="relative w-full max-w-md mx-auto mb-6 rounded-lg overflow-hidden bg-black flex justify-center items-center aspect-square shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
+        <div className="relative w-full max-w-md mx-auto mb-6 rounded-lg overflow-hidden bg-black flex justify-center items-center aspect-video shadow-[0_0_30px_rgba(168,85,247,0.5)] border-2 border-purple-700">
             <video
               src="/video_03.mp4"
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               className="w-full h-full object-cover"
             />
         </div>
