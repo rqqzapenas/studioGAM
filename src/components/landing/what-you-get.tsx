@@ -14,26 +14,13 @@ export default function WhatYouGet() {
         </p>
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
-          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" async></Script>
-          {/* @ts-ignore */}
-          <wistia-player
-            media-id="vrtqhfkqb1"
-            autoplay
-            muted
-            loop
-            playsinline
-            aspect="1.7777777777777777"
-            style={{
-              width: "100%",
-              height: "100%",
-              maxWidth: "800px",
-              margin: "0 auto",
-              display: "block",
-              borderRadius: "12px",
-              objectFit: "cover",
-              overflow: "hidden",
-            }}
-          ></wistia-player>
+          <Script src="https://fast.wistia.com/embed/medias/vrtqhfkqb1.jsonp" async></Script>
+          <Script src="https://fast.wistia.com/assets/external/E-v1.js" async></Script>
+          <div className="wistia_responsive_padding" style={{padding:"56.25% 0 0 0",position:"relative"}}>
+            <div className="wistia_responsive_wrapper" style={{height:"100%",left:0,position:"absolute",top:0,width:"100%"}}>
+              <div className="wistia_embed wistia_async_vrtqhfkqb1" style={{height:"100%",width:"100%"}}>&nbsp;</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
