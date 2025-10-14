@@ -21,8 +21,8 @@ export default function WhatYouGet() {
         </p>
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
-          <Script src="https://fast.wistia.com/player.js" strategy="beforeInteractive"></Script>
-          <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="beforeInteractive"></Script>
+          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive"></Script>
+          <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="afterInteractive"></Script>
           <style>{`
             .wistia_responsive_padding { 
               background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/vrtqhfkqb1/swatch'); 
