@@ -14,47 +14,26 @@ export default function WhatYouGet() {
         </p>
 
         <div className="w-full max-w-[800px] mx-auto my-10 shadow-[0_0_30px_rgba(168,85,247,0.5)] rounded-lg overflow-hidden border-2 border-purple-700">
-          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" />
-          <Script src="https://fast.wistia.com/embed/vrtqhfkqb1.js" strategy="afterInteractive" />
-          
-          <div
-            className="wistia_responsive_padding"
-            style={{ padding: "56.25% 0 0 0", position: "relative" }}
-          >
-            <div
-              className="wistia_responsive_wrapper"
-              style={{
-                height: "100%",
-                left: 0,
-                position: "absolute",
-                top: 0,
-                width: "100%",
-              }}
-            >
-              <div
-                className="wistia_embed wistia_async_vrtqhfkqb1 videoFoam=true"
-                style={{ height: "100%", position: "relative", width: "100%" }}
-              >
-                <div 
-                  className="wistia_swatch" 
-                  style={{
-                    height:"100%",
-                    left:0,
-                    opacity:0,
-                    overflow:"hidden",
-                    position:"absolute",
-                    top:0,
-                    transition:"opacity 200ms",
-                    width:"100%",
-                    backgroundImage: "url(https://fast.wistia.com/embed/medias/vrtqhfkqb1/swatch)",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center",
-                    backgroundSize: "contain",
-                  }}
-                ></div>
-              </div>
-            </div>
-          </div>
+          <Script src="https://fast.wistia.com/player.js" strategy="afterInteractive" async></Script>
+          {/* @ts-ignore */}
+          <wistia-player
+            media-id="vrtqhfkqb1"
+            autoplay
+            muted
+            loop
+            playsinline
+            aspect="1.7777777777777777"
+            style={{
+              width: "100%",
+              height: "100%",
+              maxWidth: "800px",
+              margin: "0 auto",
+              display: "block",
+              borderRadius: "12px",
+              objectFit: "cover",
+              overflow: "hidden",
+            }}
+          ></wistia-player>
         </div>
       </div>
     </section>
