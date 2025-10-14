@@ -11,7 +11,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import * as fs from 'fs';
 
 const GenerateAttractiveThumbnailInputSchema = z.object({
   videoDataUri: z
@@ -33,22 +32,20 @@ export async function generateAttractiveThumbnail(input: GenerateAttractiveThumb
   return generateAttractiveThumbnailFlow(input);
 }
 
-const prompt = ai.definePrompt({
+const generateAttractiveThumbnailPrompt = ai.definePrompt({
   name: 'generateAttractiveThumbnailPrompt',
   input: {schema: GenerateAttractiveThumbnailInputSchema},
   output: {schema: GenerateAttractiveThumbnailOutputSchema},
-  prompt: `A natural, vertical (9:16) selfie photograph showing a real giveaway moment in the outskirts of São Paulo. The image must look like it was captured on a smartphone in selfie mode—slightly tilted, with authentic shadows, genuine Brazilian expressions, and casual, spontaneous posture.
+  prompt: `You are an expert at creating viral thumbnails for videos. Analyze the provided video frame and generate a new, highly attractive thumbnail image that is vertical (9:16).
 
-In the selfie, a Brazilian "mandrake" (a young man from São Paulo's urban scene) holds the phone with one hand, slightly raised, taking the photo himself. He is standing next to a middle-aged man from the Pack Viral 244 team, who just delivered the helmet. They are both smiling naturally, no stiff poses.
+The thumbnail should be eye-catching, high-energy, and reflect the "grau" and "mandrake" culture of Brazilian street motorcycling. Use vibrant colors, especially red (#E63946) and yellow (#FFD700), with a dark, modern background (#121212).
 
-The mandrake is wearing a cap, a chain, and streetwear (e.g., Nike TNs, track pants, oversized shirt), holding a matte black Norisk helmet close to his body. He should have tattoos, facial hair, or other urban style details.
+The image must feel authentic, like a real moment captured on a smartphone, but amplified with professional effects to make it pop. Make it look exciting and irresistible to click.
 
-The team member is wearing a clean black T-shirt that serves as a team uniform. The shirt features "PACK VIRAL 244" in a bold, geometric font ('Space Grotesk' style) using a vibrant yellow (#FFD700). On the front or sleeves, there are dynamic motorcycle graphics—like a stylized RPM meter or wheelie silhouette—in a vibrant red (#E63946) and yellow, matching the brand's energetic theme.
-
-The background should be realistic and reflect a favela or periphery vibe: brick walls, a metal gate, a graffitied wall, a tiled porch, or a narrow street. The lighting should be natural daylight. The image must look raw and slightly imperfect (a crooked angle or off-center framing) but emotionally authentic and believable.
-
-Make the photo feel like something the mandrake himself would post to thank the brand, with pride and gratitude—like a true community connection. No Instagram layout. No filters. Just real.`,
+Video Frame: {{media url=videoDataUri}}`,
+  model: 'googleai/gemini-2.5-flash-image-preview',
   config: {
+    responseModalities: ['TEXT', 'IMAGE'],
     safetySettings: [
       {
         category: 'HARM_CATEGORY_HATE_SPEECH',
@@ -67,7 +64,7 @@ Make the photo feel like something the mandrake himself would post to thank the 
         threshold: 'BLOCK_LOW_AND_ABOVE',
       },
     ],
-  }
+  },
 });
 
 const generateAttractiveThumbnailFlow = ai.defineFlow(
@@ -77,16 +74,10 @@ const generateAttractiveThumbnailFlow = ai.defineFlow(
     outputSchema: GenerateAttractiveThumbnailOutputSchema,
   },
   async input => {
-    const {media} = await ai.generate({
-      model: 'googleai/gemini-2.5-flash-image-preview',
-      prompt: [
-        {media: {url: input.videoDataUri}},
-        {text: 'generate an attractive thumbnail for this video'},
-      ],
-      config: {
-        responseModalities: ['TEXT', 'IMAGE'], // MUST provide both TEXT and IMAGE, IMAGE only won't work
-      },
-    });
-    return {thumbnailDataUri: media!.url};
+    const {output} = await generateAttractiveThumbnailPrompt(input);
+    if (!output?.thumbnailDataUri) {
+      throw new Error('Failed to generate thumbnail. The model did not return a valid image.');
+    }
+    return {thumbnailDataUri: output.thumbnailDataUri};
   }
 );
