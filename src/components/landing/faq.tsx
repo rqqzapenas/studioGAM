@@ -4,7 +4,7 @@ import {
     AccordionItem,
     AccordionTrigger,
   } from "@/components/ui/accordion"
-import { Smartphone, Download, Wrench, CreditCard, ShieldCheck, PackageCheck } from "lucide-react";
+import { Smartphone, Download, Wrench, CreditCard, ShieldCheck, PackageCheck, RefreshCw, Trophy } from "lucide-react";
   
   const faqs = [
       {
@@ -21,6 +21,16 @@ import { Smartphone, Download, Wrench, CreditCard, ShieldCheck, PackageCheck } f
         question: "Preciso saber editar?",
         answer: "Não! O pack foi feito para ser simples. Acompanha tutoriais em vídeo que mostram o passo a passo de como aplicar tudo, mesmo que você seja iniciante.",
         icon: Wrench,
+      },
+       {
+        question: "Vou receber atualizações?",
+        answer: "Sim! Todos que adquirem o pack têm direito a receber gratuitamente todas as atualizações futuras. Sempre que novos templates, áudios e efeitos virais surgirem, nós adicionaremos ao pack e você será notificado.",
+        icon: RefreshCw,
+      },
+       {
+        question: "Como funciona o sorteio?",
+        answer: "Ao garantir seu acesso ao Plano Completo, seu nome é automaticamente adicionado à lista de participantes. O sorteio é realizado ao vivo quando as vagas da promoção se esgotam. O ganhador é notificado por e-mail e recebe o capacete em casa sem custo algum.",
+        icon: Trophy,
       },
       {
         question: "Posso parcelar?",
